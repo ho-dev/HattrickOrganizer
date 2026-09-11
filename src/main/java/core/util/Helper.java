@@ -304,26 +304,6 @@ public final class Helper {
 		return (max);
 	}
 
-	/**
-	 * Find translation string of key
-	 * @param key String (see poeditor)
-	 * @return String, translation
-	 */
-	public static String getTranslation(String key) {
-		return TranslationFacility.tr(key);
-	}
-
-	/**
-	 * Find translation replacing placeholders with values in argument list
-	 * @param key String (see poeditor)
-	 * @param messageArguments place holder values
-	 * @return String translation
-	 */
-	public static String getTranslation(String key, Object... messageArguments) {
-		return TranslationFacility.tr(key, messageArguments);
-	}
-
-
 	public static Font getLabelFontAsBold(JLabel label) {
 		Font f = label.getFont();
 		return getLabelFontAsBold(f);
