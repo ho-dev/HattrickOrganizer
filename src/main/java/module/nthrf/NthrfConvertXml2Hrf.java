@@ -62,8 +62,8 @@ class NthrfConvertXml2Hrf {
 			var nextLineupDataMap = downloadNextMatchOrder(matches, (int)teamId);
 
 			HOMainFrame.instance().setInformation(Helper.getTranslation("ls.update_status.players_information"), progressIncrement);
-			xml = dh.getHattrickXMLFile("/chppxml.axd?file=nationalplayers&teamid=" + teamId);
-			List<SafeInsertMap> playersData = NtPlayersParser.parsePlayersFromString(xml);
+            var playersData = downloadNationalPlayers(dh, teamId);
+            var prospectPlayer = downloadNationalProspectPlayers(dh, teamId);
 
 			if (playersData.isEmpty()) {
 				// training area closed or all players are released
@@ -71,7 +71,8 @@ class NthrfConvertXml2Hrf {
 			}
 
 			var empty = new SafeInsertMap();
-			hrfStringBuilder.createPlayers(matchLineupTeam, playersData);
+            hrfStringBuilder.createPlayers(matchLineupTeam, playersData);
+            hrfStringBuilder.createProspectPlayers(prospectPlayer);
 			hrfStringBuilder.createLastLineUp(matchLineupTeam, detailsMap);
 			hrfStringBuilder.createLineUp("", (int)teamId, nextLineupDataMap);
 			hrfStringBuilder.createTeam(detailsMap);
@@ -86,7 +87,17 @@ class NthrfConvertXml2Hrf {
 		}
 	}
 
-	/**
+    private List<SafeInsertMap> downloadNationalPlayers(Connector dh, long teamId) {
+        var xml = dh.getHattrickXMLFile("/chppxml.axd?file=nationalplayers&version=1.5&teamid=" + teamId);
+        return NtPlayersParser.parsePlayersFromString(xml);
+    }
+
+    private List<SafeInsertMap> downloadNationalProspectPlayers(Connector dh, long teamId) {
+        var xml = dh.getHattrickXMLFile("/chppxml.axd?file=nationalprospectplayers&version=1.0&teamid=" + teamId);
+        return NtPlayersParser.parsePlayersFromString(xml);
+    }
+
+    /**
 	 * Parse all leagues and (nativeLeagueId) and their countryId.
 	 */
 	HashMap<Integer, Integer> getCountryMapping(Connector dh) {
