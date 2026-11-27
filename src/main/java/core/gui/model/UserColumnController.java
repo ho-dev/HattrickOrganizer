@@ -53,7 +53,8 @@ public final class UserColumnController {
         TRAININGSETTINGSFUTURE(19),
         TRAININGSETTINGSPAST(20),
         TRAININGEFFECT(21),
-        HALL_OF_FAME(22);
+        HALL_OF_FAME(22),
+        NTPROSPECTPLAYERS(23);
 
 		private final int value;
 		ColumnModelId(int value){this.value=value;}
@@ -71,6 +72,8 @@ public final class UserColumnController {
 
 	/** model for player overview **/
 	private PlayerOverviewTableModel playerOverviewColumnModel	= null;
+
+    private PlayerOverviewTableModel ntProspectPlayersColumnModel = null;
 
 	/** model for lineup table **/
 	private PlayerOverviewTableModel lineupColumnModel			= null;
@@ -248,18 +251,29 @@ public final class UserColumnController {
 		return playerOverviewColumnModel;
 	}
 
-	/**
-	 *
-	 * @return LineupColumnModel
-	 */
-	public PlayerOverviewTableModel getLineupModel(){
-		if(lineupColumnModel == null){
-			lineupColumnModel = new PlayerOverviewTableModel(ColumnModelId.LINEUP, "Aufstellung");
-		}
-		return lineupColumnModel;
-	}
+    /**
+     *
+     * @return LineupColumnModel
+     */
+    public PlayerOverviewTableModel getNTProspectPlayerOverviewModel(){
+        if(ntProspectPlayersColumnModel == null){
+            ntProspectPlayersColumnModel = new PlayerOverviewTableModel(ColumnModelId.NTPROSPECTPLAYERS, "NTProspectPlayers");
+        }
+        return ntProspectPlayersColumnModel;
+    }
 
-	/**
+    /**
+     *
+     * @return LineupColumnModel
+     */
+    public PlayerOverviewTableModel getLineupModel(){
+        if(lineupColumnModel == null){
+            lineupColumnModel = new PlayerOverviewTableModel(ColumnModelId.LINEUP, "Aufstellung");
+        }
+        return lineupColumnModel;
+    }
+
+    /**
 	 * return all model as Vector
 	 * @return HOTableModels
 	 */

@@ -476,6 +476,9 @@ public class HRFStringBuilder {
         appendKeyValue(stringBuilder, "firstname", ht.get("FirstName"));
         appendKeyValue(stringBuilder, "nickname", ht.get("NickName"));
         appendKeyValue(stringBuilder, "lastname", ht.get("LastName"));
+        // NT team shows team name of the player
+        appendKeyValue(stringBuilder, "TeamID", ht.get("TeamID"));
+        appendKeyValue(stringBuilder, "TeamName", ht.get("TeamName"));
         appendKeyValue(stringBuilder, "ald", ht.get("Age"));
         appendKeyValue(stringBuilder, "agedays", ht.get("AgeDays"));
         appendKeyValue(stringBuilder, "arrivaldate", ht.get("ArrivalDate"));

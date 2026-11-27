@@ -105,8 +105,10 @@ final class SpielerTable extends AbstractTable {
 				ColumnDescriptor.Builder.newInstance().setColumnName("MotherclubName").setGetter((p) -> ((Player) p).getMotherClubName()).setSetter((p, v) -> ((Player) p).setMotherClubName((String) v)).setType(Types.VARCHAR).isNullable(true).setLength(255).build(),
 				ColumnDescriptor.Builder.newInstance().setColumnName("MatchesCurrentTeam").setGetter((p) -> ((Player) p).getCurrentTeamMatches()).setSetter((p, v) -> ((Player) p).setCurrentTeamMatches((Integer) v)).setType(Types.INTEGER).isNullable(true).build(),
 				ColumnDescriptor.Builder.newInstance().setColumnName("LineupDisabled").setGetter((p) -> ((Player) p).isExternallyRecruitedCoach()).setSetter((p, v) -> ((Player) p).setExternallyRecruitedCoach((Boolean) v)).setType(Types.BOOLEAN).isNullable(true).build(),
-				ColumnDescriptor.Builder.newInstance().setColumnName("ContractDate").setGetter((p) -> ((Player) p).getContractDate()).setSetter((p, v) -> ((Player) p).setContractDate((String) v)).setType(Types.VARCHAR).isNullable(true).setLength(100).build()
-		};
+				ColumnDescriptor.Builder.newInstance().setColumnName("ContractDate").setGetter((p) -> ((Player) p).getContractDate()).setSetter((p, v) -> ((Player) p).setContractDate((String) v)).setType(Types.VARCHAR).isNullable(true).setLength(100).build(),
+            ColumnDescriptor.Builder.newInstance().setColumnName("TeamId").setGetter((p) -> ((Player) p).getTeamId()).setSetter((p, v) -> ((Player) p).setTeamId((Integer) v)).setType(Types.INTEGER).isNullable(true).build(),
+            ColumnDescriptor.Builder.newInstance().setColumnName("TeamName").setGetter((p) -> ((Player) p).getTeamName()).setSetter((p, v) -> ((Player) p).setTeamName((String) v)).setType(Types.VARCHAR).isNullable(true).setLength(512).build()
+        };
 	}
 
 	@Override

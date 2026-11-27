@@ -38,7 +38,6 @@ public class NtPlayersParser {
         if (doc != null) {
 			try {
 				Element root = doc.getDocumentElement();
-//
 				// players
 				root = (Element) root.getElementsByTagName("Players").item(0);
 				NodeList playersNode = root.getElementsByTagName("Player");
