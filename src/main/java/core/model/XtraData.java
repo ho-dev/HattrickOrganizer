@@ -50,8 +50,11 @@ public class XtraData extends AbstractTable.Storable {
         m_iLeagueLevelUnitID = getInteger(properties, "leaguelevelunitid", -1);
 
         dailyUpdates = new ArrayList<>();
-        for (int i=1; i<6; ++i){
-            dailyUpdates.add(HODateTime.fromHT(properties.getProperty("dailyupdate" + i, "")));
+        for (int i = 1; i < 6; ++i) {
+            var dailyUpdate = HODateTime.fromHT(properties.getProperty("dailyupdate" + i, ""));
+            if (dailyUpdate != null) {
+                dailyUpdates.add(dailyUpdate);
+            }
         }
     }
 
