@@ -51,10 +51,7 @@ public class XtraData extends AbstractTable.Storable {
 
         dailyUpdates = new ArrayList<>();
         for (int i = 1; i < 6; ++i) {
-            var dailyUpdate = HODateTime.fromHT(properties.getProperty("dailyupdate" + i, ""));
-            if (dailyUpdate != null) {
-                dailyUpdates.add(dailyUpdate);
-            }
+            dailyUpdates.add(HODateTime.fromHT(properties.getProperty("dailyupdate" + i, "")));
         }
     }
 
