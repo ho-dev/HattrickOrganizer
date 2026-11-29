@@ -153,7 +153,7 @@ public class TeamSummaryPanel extends ImagePanel implements ChangeListener, Refr
 
     @Override
     public void stateChanged(ChangeEvent e) {
-        var comparisonPlayers = SpielerTrainingsVergleichsPanel.getSelectedPlayerDevelopmentStage();
+        var comparisonPlayers = ComparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage();
         if (comparisonPlayers != null) {
             model.setComparisonPlayers(comparisonPlayers);
             display();

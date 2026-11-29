@@ -133,16 +133,16 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	private Component initSpielerHistory() {
 		JPanel panel = new ImagePanel();
 		panel.setLayout(new BorderLayout());
-		SpielerTrainingsVergleichsPanel spielerTrainingsVergleichsPanel = new SpielerTrainingsVergleichsPanel();
+		ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel = new ComparisonPlayerSelectionPanel();
 
-		final JScrollPane scrollPane = new JScrollPane(spielerTrainingsVergleichsPanel);
+		final JScrollPane scrollPane = new JScrollPane(comparisonPlayerSelectionPanel);
 		scrollPane.getVerticalScrollBar().setBlockIncrement(100);
 		scrollPane.getVerticalScrollBar().setUnitIncrement(20);
-		panel.add(spielerTrainingsVergleichsPanel, BorderLayout.CENTER);
+		panel.add(comparisonPlayerSelectionPanel, BorderLayout.CENTER);
 		panel.add(new JScrollPane(new RemoveGruppenPanel()), BorderLayout.NORTH);
 
 		if (teamSummaryPanel != null) {
-			spielerTrainingsVergleichsPanel.addChangeListener(teamSummaryPanel);
+			comparisonPlayerSelectionPanel.addChangeListener(teamSummaryPanel);
 		}
 
 		return panel;

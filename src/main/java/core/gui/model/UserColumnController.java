@@ -4,6 +4,7 @@ import core.db.DBManager;
 import core.gui.comp.table.HOTableModel;
 import module.halloffame.HallOfFameTableModel;
 import module.matches.statistics.MatchesOverviewColumnModel;
+import module.playeroverview.NationalProspectPlayerOverviewTableModel;
 import module.playeroverview.PlayerOverviewTableModel;
 import module.specialevents.SpecialEventsTableModel;
 import module.teamanalyzer.ui.RecapPanelTableModel;
@@ -73,7 +74,7 @@ public final class UserColumnController {
 	/** model for player overview **/
 	private PlayerOverviewTableModel playerOverviewColumnModel	= null;
 
-    private PlayerOverviewTableModel ntProspectPlayersColumnModel = null;
+    private NationalProspectPlayerOverviewTableModel ntProspectPlayersColumnModel = null;
 
 	/** model for lineup table **/
 	private PlayerOverviewTableModel lineupColumnModel			= null;
@@ -251,13 +252,9 @@ public final class UserColumnController {
 		return playerOverviewColumnModel;
 	}
 
-    /**
-     *
-     * @return LineupColumnModel
-     */
-    public PlayerOverviewTableModel getNTProspectPlayerOverviewModel(){
+    public NationalProspectPlayerOverviewTableModel getNTProspectPlayerOverviewModel(){
         if(ntProspectPlayersColumnModel == null){
-            ntProspectPlayersColumnModel = new PlayerOverviewTableModel(ColumnModelId.NTPROSPECTPLAYERS, "NTProspectPlayers");
+            ntProspectPlayersColumnModel = new NationalProspectPlayerOverviewTableModel(ColumnModelId.NTPROSPECTPLAYERS, "NTProspectPlayers");
         }
         return ntProspectPlayersColumnModel;
     }

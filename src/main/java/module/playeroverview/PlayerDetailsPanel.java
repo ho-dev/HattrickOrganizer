@@ -379,16 +379,16 @@ public final class PlayerDetailsPanel extends ImagePanel implements Refreshable,
     private void findComparisonPlayer() {
         final int id = m_clPlayer.getPlayerId();
         for (int i = 0;
-             (SpielerTrainingsVergleichsPanel.getSelectedPlayerDevelopmentStage() != null)
-                     && (i < SpielerTrainingsVergleichsPanel.getSelectedPlayerDevelopmentStage().size()); i++) {
-            Player comparisonPlayer = SpielerTrainingsVergleichsPanel
+             (ComparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage() != null)
+                     && (i < ComparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage().size()); i++) {
+            Player comparisonPlayer = ComparisonPlayerSelectionPanel
                     .getSelectedPlayerDevelopmentStage().get(i);
             if (comparisonPlayer.getPlayerId() == id) {
                 m_clComparisonPlayer = comparisonPlayer;
                 return;
             }
         }
-        if (SpielerTrainingsVergleichsPanel.isDevelopmentStageSelected()) {
+        if (ComparisonPlayerSelectionPanel.isDevelopmentStageSelected()) {
             m_clComparisonPlayer = getComparisonPlayerFirstHRF(m_clPlayer);
             return;
         }

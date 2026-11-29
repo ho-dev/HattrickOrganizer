@@ -60,6 +60,7 @@ public class Player extends AbstractTable.Storable {
      * Trainer contract date
      */
     private String contractDate;
+    private boolean isNationalProspectPlayer = false;
 
     public String getContractDate() {
         return contractDate;
@@ -920,6 +921,16 @@ public class Player extends AbstractTable.Storable {
 
     public void setTeamId(Integer v) {
         teamId = v;
+    }
+
+    public boolean isNationalProspectPlayer() {
+        return isNationalProspectPlayer;
+    }
+
+    public void setNationalProspectPlayer(Boolean v) {
+        if (v != null) {
+            isNationalProspectPlayer = v;
+        }
     }
 
     static class PlayerPositionRating {

@@ -26,34 +26,30 @@ import java.util.List;
  * Panel that displays the list of stored HRFs, which can be selected to perform
  * comparisons with current team.
  */
-public class SpielerTrainingsVergleichsPanel extends ImagePanel
+public class ComparisonPlayerSelectionPanel extends ImagePanel
     implements Refreshable, ListSelectionListener, ActionListener {
 
-    private static List<Player> vergleichsPlayer = new ArrayList<>();
-    private static Integer hrfId;
-    private static boolean vergleichsMarkierung;
+    private final PlayerOverviewTableModel playerOverviewTableModel;
+    private List<Player> vergleichsPlayer = new ArrayList<>();
+    private Integer hrfId;
+    private boolean vergleichsMarkierung;
 
     private final JButton m_jbLoeschen = new JButton(TranslationFacility.tr("ls.button.delete"));
     private final JList<CBItem> m_jlHRFs = new JList<>();
     private final List<ChangeListener> changeListeners = new ArrayList<>();
 
-    /**
-     * Creates a new SpielerTrainingsVergleichsPanel object.
-     */
-    public SpielerTrainingsVergleichsPanel() {
+    public ComparisonPlayerSelectionPanel(PlayerOverviewTableModel model) {
+        playerOverviewTableModel = model;
         initComponents();
         RefreshManager.instance().registerRefreshable(this);
         loadHRFListe(true);
     }
 
-    public static boolean isDevelopmentStageSelected() {
+    public boolean isDevelopmentStageSelected() {
         return vergleichsMarkierung;
     }
 
-    /**
-     * Gibt die Vergleichsspieler zurück
-     */
-    public static List<Player> getSelectedPlayerDevelopmentStage() {
+    public List<Player> getSelectedPlayerDevelopmentStage() {
         return vergleichsPlayer;
     }
 
@@ -104,7 +100,7 @@ public class SpielerTrainingsVergleichsPanel extends ImagePanel
         //nix
     }
 
-    public static Integer getSelectedHrfId(){
+    public Integer getSelectedHrfId(){
         return hrfId;
     }
 
@@ -115,7 +111,8 @@ public class SpielerTrainingsVergleichsPanel extends ImagePanel
 		// Markierung vorhanden
 		if (m_jlHRFs.getSelectedValue() != null) {
             hrfId = m_jlHRFs.getSelectedValue().getId();
-			vergleichsPlayer = DBManager.instance().getSpieler(hrfId);
+//			vergleichsPlayer = DBManager.instance().getSpieler(hrfId);
+            vergleichsPlayer = playerOverviewTableModel.loadPlayers(hrfId);
 			vergleichsMarkierung = true;
 
             m_jbLoeschen.setEnabled(m_jlHRFs.getSelectedIndex() > 0);

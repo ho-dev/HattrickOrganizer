@@ -169,4 +169,6 @@ public interface PersistenceManager {
      * @return Player – Player's status before given timestamp.  Null if not found.
      */
     Player getLatestPlayerDownloadBefore(int playerId, Timestamp before);
+
+    List<Player> loadPlayer(int hrfId, boolean isNationalProspect);
 }

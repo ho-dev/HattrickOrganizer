@@ -9,6 +9,8 @@ import core.model.player.TrainerType;
 import core.util.AmountOfMoney;
 import core.util.HODateTime;
 import core.util.HOLogger;
+import org.jetbrains.annotations.NotNull;
+
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
@@ -16,19 +18,19 @@ import java.sql.Types;
 import java.util.*;
 import java.util.stream.Collectors;
 
-final class SpielerTable extends AbstractTable {
+class SpielerTable extends AbstractTable {
 
 	/**
 	 * Table name
 	 **/
 	static final String TABLENAME = "SPIELER";
 
-	SpielerTable(ConnectionManager adapter) {
-		super(TABLENAME, adapter);
-		idColumns = 2;
-	}
+    SpielerTable(ConnectionManager adapter) {
+        super(TABLENAME, adapter);
+        idColumns = 2;
+    }
 
-	@Override
+    @Override
 	protected void initColumns() {
 		columns = new ColumnDescriptor[]{
 
@@ -106,6 +108,7 @@ final class SpielerTable extends AbstractTable {
 				ColumnDescriptor.Builder.newInstance().setColumnName("MatchesCurrentTeam").setGetter((p) -> ((Player) p).getCurrentTeamMatches()).setSetter((p, v) -> ((Player) p).setCurrentTeamMatches((Integer) v)).setType(Types.INTEGER).isNullable(true).build(),
 				ColumnDescriptor.Builder.newInstance().setColumnName("LineupDisabled").setGetter((p) -> ((Player) p).isExternallyRecruitedCoach()).setSetter((p, v) -> ((Player) p).setExternallyRecruitedCoach((Boolean) v)).setType(Types.BOOLEAN).isNullable(true).build(),
 				ColumnDescriptor.Builder.newInstance().setColumnName("ContractDate").setGetter((p) -> ((Player) p).getContractDate()).setSetter((p, v) -> ((Player) p).setContractDate((String) v)).setType(Types.VARCHAR).isNullable(true).setLength(100).build(),
+            ColumnDescriptor.Builder.newInstance().setColumnName("NationalProspect").setGetter((p) -> ((Player) p).isNationalProspectPlayer()).setSetter((p, v) -> ((Player) p).setNationalProspectPlayer((Boolean) v)).setType(Types.BOOLEAN).isNullable(true).build(),
             ColumnDescriptor.Builder.newInstance().setColumnName("TeamId").setGetter((p) -> ((Player) p).getTeamId()).setSetter((p, v) -> ((Player) p).setTeamId((Integer) v)).setType(Types.INTEGER).isNullable(true).build(),
             ColumnDescriptor.Builder.newInstance().setColumnName("TeamName").setGetter((p) -> ((Player) p).getTeamName()).setSetter((p, v) -> ((Player) p).setTeamName((String) v)).setType(Types.VARCHAR).isNullable(true).setLength(512).build()
         };
@@ -139,19 +142,26 @@ final class SpielerTable extends AbstractTable {
 	}
 
 	@Override
-	protected String createSelectStatement() {
-		return createSelectStatement("WHERE HRF_ID=?");
-	}
+	protected String createSelectStatement() { return createSelectStatement("WHERE HRF_ID=? AND NationalProspect!=TRUE"); }
 
 	/**
 	 * load players of a hrf (download)
 	 *
 	 * @param hrfID id of hrf
-	 * @return list of pLayers
+	 * @return list of players
 	 */
-	List<Player> loadPlayersBefore(int hrfID) {
-		return load(Player.class, hrfID);
-	}
+    List<Player> loadPlayers(int hrfID) {
+        return load(Player.class, hrfID);
+    }
+
+    private final @NotNull String loadNationalProspectPlayersSql = createSelectStatement("WHERE HRF_ID=? AND NationalProspect=TRUE");
+
+    List<Player> loadPlayers(int hrfID, boolean isNationalProspect) {
+        if (!isNationalProspect) {
+            return load(Player.class, hrfID);
+        }
+        return load(Player.class, connectionManager.executePreparedQuery(loadNationalProspectPlayersSql), -1);
+    }
 
 	private final String loadAllPlayersSql = createSelectStatement(" t inner join (" +
 			"    select SPIELERID, max(DATUM) as MaxDate from " +
