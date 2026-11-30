@@ -142,7 +142,7 @@ class SpielerTable extends AbstractTable {
 	}
 
 	@Override
-	protected String createSelectStatement() { return createSelectStatement("WHERE HRF_ID=? AND NationalProspect!=TRUE"); }
+	protected String createSelectStatement() { return createSelectStatement("WHERE HRF_ID=? AND (NationalProspect!=TRUE OR NationalProspect is unknown)"); }
 
 	/**
 	 * load players of a hrf (download)
