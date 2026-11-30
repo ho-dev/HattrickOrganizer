@@ -48,7 +48,7 @@ repositories {
 
 dependencies {
     implementation "com.install4j:install4j-runtime:12.0"
-    implementation "com.fasterxml.jackson.core:jackson-core:2.21.4"
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.21.7'
     implementation "com.github.scribejava:scribejava-core:8.3.3"
     implementation "org.hsqldb:hsqldb:2.7.4"
     implementation "com.google.code.gson:gson:2.12.1"
@@ -61,7 +61,7 @@ dependencies {
     implementation "org.apache.commons:commons-lang3:3.20.0"
     implementation "org.apache.commons:commons-text:1.15.0"
     implementation "org.knowm.xchart:xchart:4.0.4"
-    implementation "org.jsoup:jsoup:1.19.1"
+    implementation 'org.jsoup:jsoup:1.23.2'
     implementation "org.jetbrains:annotations:26.0.2"
     implementation "org.codehaus.groovy:groovy-all:3.0.24"
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
