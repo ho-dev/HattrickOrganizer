@@ -184,8 +184,4 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	public void reInit() {
 		refresh();
 	}
-
-    public ComparisonPlayerSelectionPanel getComparisonPlayerSelectionPanel() {
-        return comparisonPlayerSelectionPanel;
-    }
 }
