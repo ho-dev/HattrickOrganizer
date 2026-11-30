@@ -16,7 +16,7 @@ public abstract class HOTabbedPane extends DraggableTabbedPane {
     private record HOTab(HOTabInfo info, Component component) {
     }
 
-    public record HOTabComponent(String title, Component component) {}
+    public record HOTabComponent(String titleTranslationKey, Component component) {}
 
     private final List<HOTab> tabs = new ArrayList<>();
     private final String tabbedPaneId;
@@ -40,7 +40,7 @@ public abstract class HOTabbedPane extends DraggableTabbedPane {
             return;
         }
         tabs.add(new HOTab(tab, tabComponent.component()));
-        super.addTab(tabComponent.title(), tabComponent.component());
+        super.addTab(TranslationFacility.tr(tabComponent.titleTranslationKey()), tabComponent.component());
         if (haveTabsCloseIcons()) {
             var xOffset = 0;
             // Nimbus skin is the only one to put the icon on the right, which
@@ -57,7 +57,7 @@ public abstract class HOTabbedPane extends DraggableTabbedPane {
     }
 
     public void addHOTab(String tabId, Component tabComponent, String titleTranslationKey) {
-        addHOTab(new HOTabInfo(tabbedPaneId, tabId, super.getTabCount()), new HOTabComponent(TranslationFacility.tr(titleTranslationKey), tabComponent));
+        addHOTab(new HOTabInfo(tabbedPaneId, tabId, super.getTabCount()), new HOTabComponent(titleTranslationKey, tabComponent));
     }
 
     protected boolean haveTabsCloseIcons() {

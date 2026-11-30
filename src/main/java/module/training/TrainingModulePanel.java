@@ -2,7 +2,6 @@ package module.training;
 
 import core.gui.comp.panel.LazyPanel;
 import core.gui.comp.tabbedPane.HOTabbedPane;
-import core.model.TranslationFacility;
 import core.model.UserParameter;
 import module.training.ui.AnalyzerPanel;
 import module.training.ui.EffectPanel;
@@ -73,7 +72,7 @@ public class TrainingModulePanel extends LazyPanel {
                 if (tabComponent == null) {
                     return Optional.empty();
                 }
-                return Optional.of(new HOTabComponent(TranslationFacility.tr(tabId), tabComponent));
+                return Optional.of(new HOTabComponent(tabId, tabComponent));
             }
         };
         tabbedPane.restoreTabs();

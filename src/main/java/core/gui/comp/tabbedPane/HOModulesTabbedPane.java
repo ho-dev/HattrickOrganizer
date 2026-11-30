@@ -49,7 +49,7 @@ public final class HOModulesTabbedPane extends HOTabbedPane {
     protected Optional<HOTabComponent> findComponent(String tabId) {
         var module = ModuleManager.instance().findModule(tabId);
         if (module.isPresent() && module.get().isActive() && module.get().hasMainTab()) {
-            return  Optional.of(new HOTabComponent(module.get().getDescription(), module.get().getTabPanel()));
+            return  Optional.of(new HOTabComponent(module.get().getTranslationKey(), module.get().getTabPanel()));
         }
         return Optional.empty();
     }
