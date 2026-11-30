@@ -12,7 +12,6 @@ import module.training.ui.TrainingPanel;
 import module.training.ui.TrainingPredictionPanel;
 import module.training.ui.model.TrainingModel;
 
-import java.awt.Component;
 import java.awt.BorderLayout;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -33,7 +32,7 @@ public class TrainingModulePanel extends LazyPanel {
     /**
      * Mapping translation key (which is also used as tabId) to the JPanel
      */
-    private final Map<String, Component> tabComponents = new LinkedHashMap<>();
+    private final Map<String, HOTabbedPane.HOTabComponent> tabComponents = new LinkedHashMap<>();
     private HOTabbedPane tabbedPane;
 
     @Override
@@ -44,10 +43,11 @@ public class TrainingModulePanel extends LazyPanel {
         trainingAnalyzerPanel = new AnalyzerPanel();
         trainingEffectPanel = new EffectPanel();
 
-        tabComponents.put("Training", trainingProgressPanel);
-        tabComponents.put("MainPanel.Prediction", trainingPredictionPanel);
-        tabComponents.put("MainPanel.Analyzer", trainingAnalyzerPanel);
-        tabComponents.put("MainPanel.Effect", trainingEffectPanel);
+        tabComponents.put("progress", new HOTabbedPane.HOTabComponent("Training", trainingProgressPanel));
+        tabComponents.put("prediction", new HOTabbedPane.HOTabComponent("MainPanel.Prediction", trainingPredictionPanel));
+        tabComponents.put("analyzer", new HOTabbedPane.HOTabComponent( "MainPanel.Analyzer", trainingAnalyzerPanel));
+        tabComponents.put("effect", new HOTabbedPane.HOTabComponent("MainPanel.Effect", trainingEffectPanel));
+
         initComponents();
         registerRefreshable(true);
     }
@@ -72,12 +72,12 @@ public class TrainingModulePanel extends LazyPanel {
                 if (tabComponent == null) {
                     return Optional.empty();
                 }
-                return Optional.of(new HOTabComponent(tabId, tabComponent));
+                return Optional.of(tabComponent);
             }
         };
         tabbedPane.restoreTabs();
 
-        tabComponents.forEach((tabId, value) -> tabbedPane.addHOTab(tabId, value));
+        tabComponents.forEach((tabId, value) -> tabbedPane.addHOTab(tabId, value.component(), value.titleTranslationKey()));
 
         JSplitPane splitPanel = new JSplitPane(JSplitPane.VERTICAL_SPLIT, tabbedPane, bottomPanel);
         UserParameter.instance().training_mainSplitPane.init(splitPanel);
