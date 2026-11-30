@@ -28,6 +28,7 @@ public class TeamSummaryPanel extends ImagePanel implements ChangeListener, Refr
     private final DoubleLabelPanel averageStaminaLabel = new DoubleLabelPanel();
     private final DoubleLabelPanel averageFormLabel = new DoubleLabelPanel();
     private TeamSummaryModel model;
+    private ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel;
 
     public TeamSummaryPanel(TeamSummaryModel model) {
         initComponents();
@@ -153,7 +154,7 @@ public class TeamSummaryPanel extends ImagePanel implements ChangeListener, Refr
 
     @Override
     public void stateChanged(ChangeEvent e) {
-        var comparisonPlayers = ComparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage();
+        var comparisonPlayers = comparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage();
         if (comparisonPlayers != null) {
             model.setComparisonPlayers(comparisonPlayers);
             display();
@@ -162,5 +163,9 @@ public class TeamSummaryPanel extends ImagePanel implements ChangeListener, Refr
 
     @Override
     public void refresh() {
+    }
+
+    public void setComparisonPlayerSelectionPanel(ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel) {
+        this.comparisonPlayerSelectionPanel = comparisonPlayerSelectionPanel;
     }
 }

@@ -103,6 +103,8 @@ open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name
         assert(this.columns.size == columns.size)
     }
 
+    var comparisonPlayerSelectionPanel: ComparisonPlayerSelectionPanel? = null
+
     val selectedPlayer: Player?
         get() {
             val rowIndex = table!!.selectedRow
@@ -124,9 +126,9 @@ open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name
      */
     private fun getPreviousPlayerDevelopmentStage(currentDevelopmentStage: Player): Player? {
         val id = currentDevelopmentStage.playerId
-        if (id >= 0) {
+        if (id >= 0 && comparisonPlayerSelectionPanel != null) {
             // not a temporary player
-            val selectedPlayerDevelopmentStage = ComparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage()
+            val selectedPlayerDevelopmentStage = comparisonPlayerSelectionPanel!!.getSelectedPlayerDevelopmentStage()
             var i = 0
             while ((selectedPlayerDevelopmentStage != null) && (i < selectedPlayerDevelopmentStage.size)) {
                 val selectedDevelopmentStage = selectedPlayerDevelopmentStage[i]
@@ -136,8 +138,8 @@ open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name
                 }
                 i++
             }
-            if (ComparisonPlayerSelectionPanel.isDevelopmentStageSelected()) {
-                val hrf = ComparisonPlayerSelectionPanel.getSelectedHrfId()
+            if (comparisonPlayerSelectionPanel!!.isDevelopmentStageSelected()) {
+                val hrf = comparisonPlayerSelectionPanel!!.getSelectedHrfId()
                 return getFirstPlayerDevelopmentStageAfterSelected(currentDevelopmentStage, hrf)
             }
         }

@@ -29,7 +29,7 @@ import java.util.List;
 public class ComparisonPlayerSelectionPanel extends ImagePanel
     implements Refreshable, ListSelectionListener, ActionListener {
 
-    private final PlayerOverviewTableModel playerOverviewTableModel;
+    private final PlayerOverviewPanel playerOverviewPanel;
     private List<Player> vergleichsPlayer = new ArrayList<>();
     private Integer hrfId;
     private boolean vergleichsMarkierung;
@@ -38,8 +38,8 @@ public class ComparisonPlayerSelectionPanel extends ImagePanel
     private final JList<CBItem> m_jlHRFs = new JList<>();
     private final List<ChangeListener> changeListeners = new ArrayList<>();
 
-    public ComparisonPlayerSelectionPanel(PlayerOverviewTableModel model) {
-        playerOverviewTableModel = model;
+    public ComparisonPlayerSelectionPanel(PlayerOverviewPanel panel) {
+        playerOverviewPanel = panel;
         initComponents();
         RefreshManager.instance().registerRefreshable(this);
         loadHRFListe(true);
@@ -112,7 +112,8 @@ public class ComparisonPlayerSelectionPanel extends ImagePanel
 		if (m_jlHRFs.getSelectedValue() != null) {
             hrfId = m_jlHRFs.getSelectedValue().getId();
 //			vergleichsPlayer = DBManager.instance().getSpieler(hrfId);
-            vergleichsPlayer = playerOverviewTableModel.loadPlayers(hrfId);
+            var model = playerOverviewPanel.getTableModel();
+            vergleichsPlayer = model.loadPlayers(hrfId);
 			vergleichsMarkierung = true;
 
             m_jbLoeschen.setEnabled(m_jlHRFs.getSelectedIndex() > 0);
@@ -129,7 +130,7 @@ public class ComparisonPlayerSelectionPanel extends ImagePanel
         fireChangeEvent(changeEvent);
 
 		// Manual update of the table, so no reInit to keep the current sorting.
-		HOMainFrame.instance().getSpielerUebersichtPanel().refreshHRFComparison();
+		playerOverviewPanel.refreshHRFComparison();
 	}
 
     /**

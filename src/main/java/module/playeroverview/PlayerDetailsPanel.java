@@ -104,11 +104,13 @@ public final class PlayerDetailsPanel extends ImagePanel implements Refreshable,
     private final JButton m_jbOffsets = new JButton(getSvgIcon(HOIconName.OFFSET));
     private Player m_clPlayer;
     private Player m_clComparisonPlayer;
+    private final ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel;
 
     /**
      * Constructor
      */
-    PlayerDetailsPanel() {
+    PlayerDetailsPanel(ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel) {
+        this.comparisonPlayerSelectionPanel = comparisonPlayerSelectionPanel;
         initComponents();
         RefreshManager.instance().registerRefreshable(this);
     }
@@ -379,16 +381,16 @@ public final class PlayerDetailsPanel extends ImagePanel implements Refreshable,
     private void findComparisonPlayer() {
         final int id = m_clPlayer.getPlayerId();
         for (int i = 0;
-             (ComparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage() != null)
-                     && (i < ComparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage().size()); i++) {
-            Player comparisonPlayer = ComparisonPlayerSelectionPanel
+             (comparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage() != null)
+                     && (i < comparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage().size()); i++) {
+            Player comparisonPlayer = comparisonPlayerSelectionPanel
                     .getSelectedPlayerDevelopmentStage().get(i);
             if (comparisonPlayer.getPlayerId() == id) {
                 m_clComparisonPlayer = comparisonPlayer;
                 return;
             }
         }
-        if (ComparisonPlayerSelectionPanel.isDevelopmentStageSelected()) {
+        if (comparisonPlayerSelectionPanel.isDevelopmentStageSelected()) {
             m_clComparisonPlayer = getComparisonPlayerFirstHRF(m_clPlayer);
             return;
         }

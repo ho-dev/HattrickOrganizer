@@ -30,90 +30,96 @@ final class DBUpdater {
 	DBManager dbManager;
 
 	void updateDB(int DBVersion) {
-		// Just add new version cases in the switch..case part
-		// and leave the old ones active, so also users which
-		// have skipped a version get their database updated.
+        // Just add new version cases in the switch..case part
+        // and leave the old ones active, so also users which
+        // have skipped a version get their database updated.
 
-		dbManager = DBManager.instance();
-		this.connectionManager = dbManager.getConnectionManager();
+        dbManager = DBManager.instance();
+        this.connectionManager = dbManager.getConnectionManager();
 
-		int version = ((UserConfigurationTable) dbManager.getTable(UserConfigurationTable.TABLENAME)).getDBVersion();
+        int version = ((UserConfigurationTable) dbManager.getTable(UserConfigurationTable.TABLENAME)).getDBVersion();
 
-		if ( DBManager.getVersion() < version ) {
-			// Sometimes dev versions increase the db version, although they shouldn't do so.
-			version = DBManager.getVersion();
-		}
+        if (DBManager.getVersion() < version) {
+            // Sometimes dev versions increase the db version, although they shouldn't do so.
+            version = DBManager.getVersion();
+        }
 
-		if (version != DBVersion) {
-			try {
-				switch (version) {
-					default:
-						// Attention: Default case as first case is intended - do not move it to the last place
-						// Unsupported database version
-						// We upgrade database from version 300 (HO 3.0)
-						HOLogger.instance().log(getClass(), "DB version " + version + " is too old");
-						try {
-							JOptionPane.showMessageDialog(null,
-									"DB is too old.\nPlease update first to HO! 3.0", "Error",
-									JOptionPane.ERROR_MESSAGE);
-						} catch (Exception e) {
-							HOLogger.instance().log(getClass(), e);
-						}
-						System.exit(0);
-						break;
+        if (version != DBVersion) {
+            try {
+                switch (version) {
+                    default:
+                        // Attention: Default case as first case is intended - do not move it to the last place
+                        // Unsupported database version
+                        // We upgrade database from version 300 (HO 3.0)
+                        HOLogger.instance().log(getClass(), "DB version " + version + " is too old");
+                        try {
+                            JOptionPane.showMessageDialog(null,
+                                "DB is too old.\nPlease update first to HO! 3.0", "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                        } catch (Exception e) {
+                            HOLogger.instance().log(getClass(), e);
+                        }
+                        System.exit(0);
+                        break;
 
-					// hint: fall through (no breaks) is intended
-					case 301:
-						updateDBv300();  // Bug#509 requires another update run of v300
-						updateDBv301(DBVersion);
-					case 302:
-					case 399:
-						updateDBv400(DBVersion);
-					case 400:
-					case 499:
-						updateDBv500(DBVersion);
-					case 500:
-						updateDBv600(DBVersion);
-					case 600:
-						updateDBv601(DBVersion);
-					case 601:
-					case 602:
-						updateDBv700(DBVersion);
-					case 700:
-						updateDBv701(DBVersion);
-					case 701:
-						// user database found with corrupt v5 upgrade (see https://github.com/ho-dev/HattrickOrganizer/issues/1941)
-						updateDBv500(DBVersion);
-						updateDBv800(DBVersion);
-					case 800:
+                    // hint: fall through (no breaks) is intended
+                    case 301:
+                        updateDBv300();  // Bug#509 requires another update run of v300
+                        updateDBv301(DBVersion);
+                    case 302:
+                    case 399:
+                        updateDBv400(DBVersion);
+                    case 400:
+                    case 499:
+                        updateDBv500(DBVersion);
+                    case 500:
+                        updateDBv600(DBVersion);
+                    case 600:
+                        updateDBv601(DBVersion);
+                    case 601:
+                    case 602:
+                        updateDBv700(DBVersion);
+                    case 700:
+                        updateDBv701(DBVersion);
+                    case 701:
+                        // user database found with corrupt v5 upgrade (see https://github.com/ho-dev/HattrickOrganizer/issues/1941)
+                        updateDBv500(DBVersion);
+                        updateDBv800(DBVersion);
+                    case 800:
                         updateDBv900(DBVersion);
                     case 900:
                         updateDBv901(DBVersion);
                     case 901:
-							updateDBv1000(DBVersion);
-						case 1000:
-							updateDBv1100(DBVersion);
-							// the newest step: the next one replaces this break with its own case
-							break;
-					}
+                        updateDBv1000(DBVersion);
+                    case 1000:
+                        updateDBv1100(DBVersion);
+                        // the newest step: the next one replaces this break with its own case
+                        break;
+                }
 
-			} catch (Exception e) {
-				HOLogger.instance().error(getClass(), e);
-			}
-		} else {
-			HOLogger.instance().log(getClass(), "No DB update necessary.");
-		}
-	}
+            } catch (Exception e) {
+                HOLogger.instance().error(getClass(), e);
+            }
+        } else {
+            HOLogger.instance().log(getClass(), "No DB update necessary.");
+        }
+    }
 
 	private void updateDBv1100(int dbVersion) throws SQLException {
 		// #2429: gender and league system of the women's leagues (1 male, 2 female)
 		var basicsTable = dbManager.getTable(BasicsTable.TABLENAME);
-		basicsTable.tryAddColumn(GENDER_ID, SQL_INTEGER);
-		basicsTable.tryAddColumn("LeagueSystemID", SQL_INTEGER);
-		dbManager.getTable(SpielerTable.TABLENAME).tryAddColumn(GENDER_ID, SQL_INTEGER);
-		dbManager.getTable(YouthPlayerTable.TABLENAME).tryAddColumn(GENDER_ID, SQL_INTEGER);
-		dbManager.getTable(WorldDetailsTable.TABLENAME).tryAddColumn("LEAGUE_SYSTEM_ID", SQL_INTEGER);
+        if (basicsTable.tryAddColumn(GENDER_ID, SQL_INTEGER)) {
+            basicsTable.tryAddColumn("LeagueSystemID", SQL_INTEGER);
+            dbManager.getTable(SpielerTable.TABLENAME).tryAddColumn(GENDER_ID, SQL_INTEGER);
+            dbManager.getTable(YouthPlayerTable.TABLENAME).tryAddColumn(GENDER_ID, SQL_INTEGER);
+            dbManager.getTable(WorldDetailsTable.TABLENAME).tryAddColumn("LEAGUE_SYSTEM_ID", SQL_INTEGER);
+        }
 
+        var playerTable = dbManager.getTable(SpielerTable.TABLENAME);
+        if (playerTable.tryAddColumn("TeamId", SQL_INTEGER)) {
+            playerTable.tryAddColumn("TeamName", "VARCHAR(512)");
+            playerTable.tryAddColumn("NationalProspect", "BOOLEAN");
+        }
 		updateDBVersion(dbVersion, 1100);
 	}
 
