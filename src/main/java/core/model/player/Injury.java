@@ -5,6 +5,7 @@ import core.model.HOVerwaltung;
 import core.util.HODateTime;
 import core.util.HOLogger;
 import java.time.temporal.ChronoUnit;
+import java.util.Objects;
 
 /**
  * Health calculation based on Schum formula (<a href="https://www82.hattrick.org/Forum/Read.aspx?t=17404127&n=6&v=0&mr=0">...</a>)
@@ -85,10 +86,12 @@ class Injury {
         var persistenceManager = hoModel.getPersistenceManager();
         var clubData = persistenceManager.getVerein(player.getHrfId());
         var doctorLevel = clubData.getAerzte();
-        var nextDailyUpdates = hoModel.getXtraDaten().getDailyUpdates().stream().sorted().toList();
+        var nextDailyUpdates = hoModel.getXtraDaten().getDailyUpdates().stream().filter(Objects::nonNull).sorted().toList();
+        if (nextDailyUpdates.isEmpty()) {
+            return;
+        }
         var calculatedHealth = calculateHealth(player);
         while (this.whenHealthy == null) {
-
             for (var futureUpdate : nextDailyUpdates) {
                 var increase = calculateHealthIncrease(player, doctorLevel, futureUpdate);
                 if (increase < 0) {

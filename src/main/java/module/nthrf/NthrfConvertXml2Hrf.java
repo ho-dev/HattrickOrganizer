@@ -41,7 +41,7 @@ class NthrfConvertXml2Hrf {
 
 			// world details
 			HOMainFrame.instance().setInformation(Helper.getTranslation("ls.update_status.world_details"), progressIncrement);
-			xml = dh.getHattrickXMLFile("/chppxml.axd?file=worlddetails");
+            xml = dh.getWorldDetails(details.getLeagueId());
 			Map<String, String> world = XMLWorldDetailsParser.parseWorldDetailsFromString(xml, String.valueOf(details.getLeagueId()));
 			var hrfStringBuilder = new HRFStringBuilder();
 			hrfStringBuilder.createBasics(detailsMap, world);
