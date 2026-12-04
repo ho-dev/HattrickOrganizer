@@ -32,6 +32,7 @@ public interface IModule {
     //int OPPONENTSPY = 19;
     int YOUTH = 20;
     int HALL_OF_FAME = 21;
+    int NATIONAL_PROSPECT_PLAYERS = 22;
 
     int getModuleId();
 

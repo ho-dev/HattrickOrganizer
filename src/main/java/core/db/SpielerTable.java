@@ -160,7 +160,7 @@ class SpielerTable extends AbstractTable {
         if (!isNationalProspect) {
             return load(Player.class, hrfID);
         }
-        return load(Player.class, connectionManager.executePreparedQuery(loadNationalProspectPlayersSql), -1);
+        return load(Player.class, connectionManager.executePreparedQuery(loadNationalProspectPlayersSql, hrfID), -1);
     }
 
 	private final String loadAllPlayersSql = createSelectStatement(" t inner join (" +

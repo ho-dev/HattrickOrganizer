@@ -1,5 +1,6 @@
 package module.playeroverview;
 
+import core.gui.model.UserColumnController;
 import core.model.TranslationFacility;
 import core.module.DefaultModule;
 
@@ -12,7 +13,7 @@ public final class PlayerOverviewModule extends DefaultModule {
 	public PlayerOverviewModule(){
 		super(true);
 	}
-	
+
 	@Override
 	public int getModuleId() {
 		return PLAYEROVERVIEW;
@@ -25,7 +26,7 @@ public final class PlayerOverviewModule extends DefaultModule {
 
 	@Override
 	public JPanel createTabPanel() {
-		overviewPanel = new PlayerOverviewPanel();
+		overviewPanel = new PlayerOverviewPanel(UserColumnController.instance().getPlayerOverviewModel());
 		return overviewPanel;
 	}
 

@@ -5,8 +5,6 @@ import core.gui.RefreshManager;
 import core.gui.Refreshable;
 import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.table.PlayersTable;
-import core.gui.model.UserColumnController;
-import core.model.HOVerwaltung;
 import core.model.TranslationFacility;
 import core.model.UserParameter;
 
@@ -26,11 +24,13 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	private PlayersTable playerOverviewTable;
 	private TeamSummaryPanel teamSummaryPanel;
     private ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel;
+    private final PlayerOverviewTableModel playerOverviewTableModel;
 
     /**
 	 * Creates a new player overview. (Players view panel)
 	 */
-	public PlayerOverviewPanel() {
+	public PlayerOverviewPanel(PlayerOverviewTableModel playerOverviewTableModel) {
+        this.playerOverviewTableModel = playerOverviewTableModel;
 		initComponents();
 		RefreshManager.instance().registerRefreshable(this);
 		this.playerOverviewTable.addListSelectionListener(e -> selectPlayer());
@@ -158,11 +158,11 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 		overviewPanel.setLayout(new BorderLayout());
 
 		// table with the player's details
-		var playerOverviewTableModel = UserColumnController.instance().getPlayerOverviewModel();
+//		playerOverviewTableModel = UserColumnController.instance().getPlayerOverviewModel();
 		playerOverviewTable = new PlayersTable(playerOverviewTableModel, 1);
 		overviewPanel.add(playerOverviewTable.getContainerComponent(), BorderLayout.CENTER);
 		TeamSummaryModel teamSummaryModel = new TeamSummaryModel();
-		teamSummaryModel.setPlayers(HOVerwaltung.instance().getModel().getCurrentPlayers());
+        teamSummaryModel.setPlayers(playerOverviewTableModel.getPlayers());
 		teamSummaryPanel = new TeamSummaryPanel(teamSummaryModel);
 		var scrollPane = new JScrollPane(teamSummaryPanel,
 				JScrollPane.VERTICAL_SCROLLBAR_NEVER,

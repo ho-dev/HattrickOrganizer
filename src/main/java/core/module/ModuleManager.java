@@ -7,6 +7,7 @@ import module.ifa.IfaModule;
 import module.lineup.LineupModule;
 import module.matches.MatchesModule;
 import module.misc.MiscModule;
+import module.playeroverview.NationalProspectPlayerOverviewModule;
 import module.playeroverview.PlayerOverviewModule;
 import module.playeranalysis.PlayerAnalysisModule;
 import module.series.SeriesModule;
@@ -63,6 +64,7 @@ public final class ModuleManager {
 		map.put(IModule.IFA, new IfaModule());
 		map.put(IModule.YOUTH, new YouthModule());
         map.put(IModule.HALL_OF_FAME, new HallOfFameModule());
+        map.put(IModule.NATIONAL_PROSPECT_PLAYERS, new NationalProspectPlayerOverviewModule());
 	}
 
 	private void initialize() {
