@@ -37,7 +37,7 @@ public final class NationalProspectPlayerOverviewModule extends DefaultModule {
 	}
 
     public KeyStroke getKeyStroke() {
-        return KeyStroke.getKeyStroke(KeyEvent.VK_4, KeyEvent.CTRL_MASK);
+        return KeyStroke.getKeyStroke(KeyEvent.VK_4, KeyEvent.CTRL_DOWN_MASK);
     }
 
 }

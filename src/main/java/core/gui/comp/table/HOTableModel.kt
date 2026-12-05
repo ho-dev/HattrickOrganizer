@@ -58,10 +58,8 @@ abstract class HOTableModel protected constructor(
     @JvmField
     protected var m_clData: Array<Array<Any?>>? = null
 
-
-    // TODO: Check if a list of tables is necessary (See SpielerMatchesTable, which uses two instances of same table model type)
     /** Table component  */
-    protected var tables: MutableList<JTable> = ArrayList()
+    protected var table: JTable? = null
 
     var selectedRow: Int = -1
 
@@ -208,9 +206,7 @@ abstract class HOTableModel protected constructor(
                 m_clData!![row][column] = value
             }
         }
-        for (table in tables) {
-            fireTableCellUpdated(table.convertRowIndexToView(row), table.convertColumnIndexToView(column))
-        }
+        table?.let { fireTableCellUpdated(it.convertRowIndexToView(row), it.convertColumnIndexToView(column)) }
     }
 
     /**
@@ -319,7 +315,7 @@ abstract class HOTableModel protected constructor(
      * @param table Table object
      */
     fun initTable(table: JTable) {
-        tables.add(table)
+        this.table = table
         if (table !is FixedColumnsTable) {
             val columnModel = table.columnModel
             val header = ToolTipHeader(columnModel)
@@ -365,16 +361,16 @@ abstract class HOTableModel protected constructor(
      * Store user table settings in the database if they were changed by the user
      */
     fun storeUserSettings() {
-        for (table in tables) {
-            var changed = setUserColumnSettings(table)
-            val sorter = table.rowSorter as RowSorter<HOTableModel>
+        if (table != null) {
+            var changed = setUserColumnSettings(table!!)
+            val sorter = table!!.rowSorter as RowSorter<HOTableModel>
             if (setRowOrderSettings(sorter)) {
                 changed = true
             }
             if (changed) {
                 DBManager.instance().saveHOColumnModel(this)
-                break // do not override with next table's setting
-                // if more than one table changes setting the first one is the winner
+//                break // do not override with next table's setting
+//                // if more than one table changes setting the first one is the winner
             }
         }
     }
@@ -463,14 +459,4 @@ abstract class HOTableModel protected constructor(
         }
         return changed
     }
-
-    val table: JTable?
-        /**
-         * Returns the primary table
-         * @return JTable
-         */
-        get() {
-            if (tables.isNotEmpty()) return tables[0]
-            return null
-        }
 }

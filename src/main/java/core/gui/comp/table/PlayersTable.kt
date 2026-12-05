@@ -9,36 +9,36 @@ import javax.swing.event.ListSelectionEvent
 class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fixedColumnsCount: Int = 1) :
     FixedColumnsTable(tableModel, fixedColumnsCount), PropertyChangeListener {
 
-        companion object {
-
-            private val propertyChangeSupport : PropertyChangeSupport = PropertyChangeSupport(this)
-
-            fun addPropertyChangeListener(listener: PropertyChangeListener?) {
-                propertyChangeSupport.addPropertyChangeListener(listener)
-            }
-
-            fun removePropertyChangeListener(listener: PropertyChangeListener?) {
-                propertyChangeSupport.removePropertyChangeListener(listener)
-            }
-
-            fun firePropertyChanged(oldSelection: Player?, newSelection: Player?){
-                propertyChangeSupport.firePropertyChange("SelectedPlayer", oldSelection, newSelection)
-            }
-
-            private var selectedPlayer: Player? = null
-
-            fun setSelectedPlayer(player: Player?){
-                if ( player != selectedPlayer){
-                    val oldSelection = selectedPlayer
-                    selectedPlayer = player
-                    firePropertyChanged(oldSelection, player)
-                }
-            }
-
-            fun getSelectedPlayer() : Player?{
-                return selectedPlayer
-            }
-        }
+//        companion object {
+//
+//            private val propertyChangeSupport : PropertyChangeSupport = PropertyChangeSupport(this)
+//
+//            fun addPropertyChangeListener(listener: PropertyChangeListener?) {
+//                propertyChangeSupport.addPropertyChangeListener(listener)
+//            }
+//
+//            fun removePropertyChangeListener(listener: PropertyChangeListener?) {
+//                propertyChangeSupport.removePropertyChangeListener(listener)
+//            }
+//
+//            fun firePropertyChanged(oldSelection: Player?, newSelection: Player?){
+//                propertyChangeSupport.firePropertyChange("SelectedPlayer", oldSelection, newSelection)
+//            }
+//
+//            private var selectedPlayer: Player? = null
+//
+//            fun setSelectedPlayer(player: Player?){
+//                if ( player != selectedPlayer){
+//                    val oldSelection = selectedPlayer
+//                    selectedPlayer = player
+//                    firePropertyChanged(oldSelection, player)
+//                }
+//            }
+//
+//            fun getSelectedPlayer() : Player?{
+//                return selectedPlayer
+//            }
+//        }
 
     private fun getPlayers() : List<Player>{
         val hoPlayersTableModel = this.model as HOPlayersTableModel
@@ -48,19 +48,22 @@ class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fi
     init {
         this.addListSelectionListener { _: ListSelectionEvent? ->
             if (enableListSelectionListener) {
+                val hoPlayersTableModel = this.model as HOPlayersTableModel
                 val selectedRow = this.getSelectedRow()
                 if (selectedRow != -1) {
                     val modelIndex = this.convertRowIndexToModel(selectedRow)
                     val players = getPlayers()
                     if (modelIndex >= 0 && modelIndex < players.size) {
-                        setSelectedPlayer(players.get(modelIndex))
+                        hoPlayersTableModel.selectedPlayer = players.get(modelIndex)
                     }
-                } else if (selectedPlayer != null) {
-                    setSelectedPlayer(selectedPlayer)
                 }
+//                else if (hoPlayersTableModel.getSelectedPlayer() != null) {
+//                    hoPlayersTableModel.setSelectedPlayer(selectedPlayer)
+//                }
             }
         }
-        Companion.addPropertyChangeListener(this)
+        val hoPlayersTableModel = this.model as HOPlayersTableModel
+        hoPlayersTableModel.addPropertyChangeListener(this)
     }
 
     fun getSelectedPlayers() : List<Player>{
@@ -92,9 +95,8 @@ class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fi
 
     fun refresh() {
         val tableModel = this.getModel() as HOPlayersTableModel
-        val selected = selectedPlayer
+        val selected = tableModel.selectedPlayer
         tableModel.refresh()
         this.selectPlayer(selected, false)
     }
-
 }

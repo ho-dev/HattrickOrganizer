@@ -105,14 +105,6 @@ open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name
 
     var comparisonPlayerSelectionPanel: ComparisonPlayerSelectionPanel? = null
 
-    val selectedPlayer: Player?
-        get() {
-            val rowIndex = table!!.selectedRow
-            if (rowIndex >= 0 && rowIndex < this.rowCount) {
-                return players[table!!.convertRowIndexToModel(rowIndex)]
-            }
-            return null
-        }
 
     /**
      * Resets the data.
