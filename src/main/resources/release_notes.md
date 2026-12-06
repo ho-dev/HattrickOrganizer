@@ -122,6 +122,7 @@
 ### Team Analyzer
 
 * Fix exception in ManMarkingOrderDisplay (#2555)
+* Fix race condition when saving players (#2621)
 
 ### Team Spirit Prediction
 
