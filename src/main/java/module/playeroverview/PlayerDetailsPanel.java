@@ -10,7 +10,6 @@ import core.gui.comp.entry.ColorLabelEntry;
 import core.gui.comp.entry.DoubleLabelEntries;
 import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.renderer.SmilieListCellRenderer;
-import core.gui.comp.table.PlayersTable;
 import core.gui.theme.*;
 import core.model.FactorObject;
 import core.model.FormulaFactors;

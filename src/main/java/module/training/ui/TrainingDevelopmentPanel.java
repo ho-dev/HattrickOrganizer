@@ -3,8 +3,6 @@ package module.training.ui;
 import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.panel.LazyPanel;
 import core.gui.comp.table.FixedColumnsTable;
-import core.gui.comp.table.HOPlayersTableModel;
-import core.gui.comp.table.PlayersTable;
 import core.gui.model.UserColumnController;
 import core.util.Helper;
 import module.training.ui.model.ModelChange;
@@ -63,7 +61,7 @@ public class TrainingDevelopmentPanel extends LazyPanel implements PropertyChang
 		if (selectedPlayer != null) {
 			this.title.setText(Helper.getTranslation("ls.module.training.training_development")+ " " + selectedPlayer.getFullName());
 		}
-		((SkillupTableModel) this.table.getModel()).setTrainingModel(this.model, hoPlayersTableModel);
+		((SkillupTableModel) this.table.getModel()).setTrainingModel(this.model);
 	}
 
 	/**

@@ -8,7 +8,6 @@ import java.beans.PropertyChangeSupport
 
 abstract class HOPlayersTableModel(id: ColumnModelId, name: String) : HOTableModel(id, name) {
 
-    // TODO: PropertyChangeSupport
     private val propertyChangeSupport : PropertyChangeSupport = PropertyChangeSupport(this)
 
     fun addPropertyChangeListener(listener: PropertyChangeListener?) {

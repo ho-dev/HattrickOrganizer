@@ -95,7 +95,7 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
         Component table = createPlayerOverviewTable();
 		horizontalRightSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, false);
         horizontalRightSplitPane.setRightComponent(createComparisonPlayerSelectionPanel());
-		horizontalRightSplitPane.setLeftComponent(createPlayerDetailsPanel(comparisonPlayerSelectionPanel));
+		horizontalRightSplitPane.setLeftComponent(createPlayerDetailsPanel());
         teamSummaryPanel.setComparisonPlayerSelectionPanel(comparisonPlayerSelectionPanel);
 
 		verticalSplitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT, false);
@@ -110,7 +110,7 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	/*
 	 * Initialize the players details
 	 */
-	private Component createPlayerDetailsPanel(ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel) {
+	private Component createPlayerDetailsPanel() {
 		JTabbedPane tabbedPane = new JTabbedPane();
 		playerDetailsPanel = new PlayerDetailsPanel(this);
 

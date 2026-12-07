@@ -6,7 +6,6 @@ import core.gui.RefreshManager;
 import core.gui.comp.entry.ColorLabelEntry;
 import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.panel.LazyImagePanel;
-import core.gui.comp.table.PlayersTable;
 import core.gui.model.UserColumnController;
 import core.model.TranslationFacility;
 import core.model.UserParameter;

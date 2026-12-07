@@ -3,7 +3,6 @@ package module.training.ui.model;
 import core.constants.player.PlayerAbility;
 import core.gui.comp.entry.ColorLabelEntry;
 import core.gui.comp.entry.IHOTableCellEntry;
-import core.gui.comp.table.HOPlayersTableModel;
 import core.gui.comp.table.HOTableModel;
 import core.gui.model.UserColumnController;
 import core.model.HOVerwaltung;
@@ -80,7 +79,7 @@ public class SkillupTableModel extends HOTableModel {
 		return Color.BLACK;
 	}
 
-	public void setTrainingModel(TrainingModel data, HOPlayersTableModel hoPlayersTableModel) {
+	public void setTrainingModel(TrainingModel data) {
 		this.trainingModel = data;
 		initData();
 	}
