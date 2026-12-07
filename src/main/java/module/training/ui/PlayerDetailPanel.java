@@ -7,6 +7,7 @@ import core.gui.comp.entry.ColorLabelEntry;
 import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.panel.LazyImagePanel;
 import core.gui.comp.table.PlayersTable;
+import core.gui.model.UserColumnController;
 import core.model.TranslationFacility;
 import core.model.UserParameter;
 import core.model.player.FuturePlayer;
@@ -72,14 +73,16 @@ public class PlayerDetailPanel extends LazyImagePanel implements PropertyChangeL
     }
 
     private void addListeners() {
-        PlayersTable.Companion.addPropertyChangeListener(this);
+        var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+        playerOverviewModel.addPropertyChangeListener(this);
     }
 
     /**
      * Method that populates this panel for the selected player
      */
     private void loadFromModel() {
-        var selectedPlayer = PlayersTable.Companion.getSelectedPlayer();
+        var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+        var selectedPlayer = playerOverviewModel.getSelectedPlayer();
         if (selectedPlayer == null) {
             for (var select : trainingPlanSelection) {
                 if (select != null) {
@@ -274,7 +277,8 @@ public class PlayerDetailPanel extends LazyImagePanel implements PropertyChangeL
         m_jtaNotes.addFocusListener(new FocusListener() {
             @Override
             public void focusGained(FocusEvent e) {
-                startEdit(PlayersTable.Companion.getSelectedPlayer());
+                var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+                startEdit(playerOverviewModel.getSelectedPlayer());
             }
 
             @Override
@@ -316,7 +320,8 @@ public class PlayerDetailPanel extends LazyImagePanel implements PropertyChangeL
     }
 
     private void selectTraining(ActionEvent e, PlayerSkill skillIndex) {
-        var player = PlayersTable.Companion.getSelectedPlayer();
+        var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+        var player = playerOverviewModel.getSelectedPlayer();
         if (player != null) {
             var combox = (JComboBox<FuturePlayerTraining.Priority>) e.getSource();
             var prio = (FuturePlayerTraining.Priority) combox.getSelectedItem();
@@ -348,7 +353,8 @@ public class PlayerDetailPanel extends LazyImagePanel implements PropertyChangeL
     public void propertyChange(PropertyChangeEvent evt) {
         if ( evt.getPropertyName().equals("SelectedPlayer") ) {
             var newSelection = (Player) evt.getNewValue();
-            PlayersTable.Companion.setSelectedPlayer(newSelection);
+            var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+            playerOverviewModel.setSelectedPlayer(newSelection);
             update();
         }
     }

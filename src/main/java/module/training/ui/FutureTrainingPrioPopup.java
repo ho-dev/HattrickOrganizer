@@ -2,6 +2,7 @@ package module.training.ui;
 
 import core.gui.comp.panel.LazyImagePanel;
 import core.gui.comp.table.PlayersTable;
+import core.gui.model.UserColumnController;
 import core.model.TranslationFacility;
 import core.training.FuturePlayerTraining;
 import core.util.HODateTime;
@@ -44,7 +45,8 @@ public class FutureTrainingPrioPopup  extends JPopupMenu implements ActionListen
     @Override
     public void actionPerformed(ActionEvent e) {
         // Training Priority Popup Menu Actions
-        var player = PlayersTable.Companion.getSelectedPlayer();
+        var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+        var player = playerOverviewModel.getSelectedPlayer();
         if (player == null) return;
 
         HODateTime from;
@@ -90,7 +92,8 @@ public class FutureTrainingPrioPopup  extends JPopupMenu implements ActionListen
     }
 
     public void updateActivePlayer() {
-        var selectedPlayer = PlayersTable.Companion.getSelectedPlayer();
+        var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+        var selectedPlayer = playerOverviewModel.getSelectedPlayer();
         if ( selectedPlayer != null) {
             bestPositionTrainingMenuItem.setText(selectedPlayer.getBestPositionInfo());
         }

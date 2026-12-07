@@ -7,6 +7,7 @@ import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.table.PlayersTable;
 import core.model.TranslationFacility;
 import core.model.UserParameter;
+import core.model.player.Player;
 
 import javax.swing.*;
 import java.awt.*;
@@ -111,7 +112,7 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	 */
 	private Component createPlayerDetailsPanel(ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel) {
 		JTabbedPane tabbedPane = new JTabbedPane();
-		playerDetailsPanel = new PlayerDetailsPanel(comparisonPlayerSelectionPanel);
+		playerDetailsPanel = new PlayerDetailsPanel(this);
 
 		JScrollPane scrollPane = new JScrollPane(playerDetailsPanel);
 		scrollPane.getVerticalScrollBar().setBlockIncrement(100);
@@ -184,4 +185,15 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	public void reInit() {
 		refresh();
 	}
+
+    public Player getSelectedPlayer() {
+        if (this.playerOverviewTableModel != null){
+            return this.playerOverviewTableModel.getSelectedPlayer();
+        }
+        return null;
+    }
+
+    public ComparisonPlayerSelectionPanel getComparisonPlayerSelectionPanel() {
+        return this.comparisonPlayerSelectionPanel;
+    }
 }

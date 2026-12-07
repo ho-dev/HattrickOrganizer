@@ -3,6 +3,7 @@ package module.training.ui;
 import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.panel.LazyPanel;
 import core.gui.comp.table.FixedColumnsTable;
+import core.gui.comp.table.HOPlayersTableModel;
 import core.gui.comp.table.PlayersTable;
 import core.gui.model.UserColumnController;
 import core.util.Helper;
@@ -28,7 +29,7 @@ public class TrainingDevelopmentPanel extends LazyPanel implements PropertyChang
 	 */
 	public TrainingDevelopmentPanel(TrainingModel model) {
 		this.model = model;
-	}
+    }
 
 	@Override
 	protected void initialize() {
@@ -44,7 +45,8 @@ public class TrainingDevelopmentPanel extends LazyPanel implements PropertyChang
 	}
 
 	private void addListeners() {
-		PlayersTable.Companion.addPropertyChangeListener(this);
+        var hoPlayersTableModel = UserColumnController.instance().getPlayerOverviewModel();
+        hoPlayersTableModel.addPropertyChangeListener(this);
         this.model.addModelChangeListener(change -> {
             if (change == ModelChange.FUTURE_TRAINING) {
                 update();
@@ -56,11 +58,12 @@ public class TrainingDevelopmentPanel extends LazyPanel implements PropertyChang
 	 * Populate the table
 	 */
 	private void loadFromModel() {
-        var selectedPlayer = PlayersTable.Companion.getSelectedPlayer();
+        var hoPlayersTableModel = UserColumnController.instance().getPlayerOverviewModel();
+        var selectedPlayer = hoPlayersTableModel.getSelectedPlayer();
 		if (selectedPlayer != null) {
 			this.title.setText(Helper.getTranslation("ls.module.training.training_development")+ " " + selectedPlayer.getFullName());
 		}
-		((SkillupTableModel) this.table.getModel()).setTrainingModel(this.model);
+		((SkillupTableModel) this.table.getModel()).setTrainingModel(this.model, hoPlayersTableModel);
 	}
 
 	/**

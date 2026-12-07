@@ -6,6 +6,7 @@ import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.table.PlayersTable;
 import core.gui.model.PlayerCBItem;
 import core.gui.model.PlayerCBItemRenderer;
+import core.gui.model.UserColumnController;
 import core.gui.theme.HOColorName;
 import core.gui.theme.ImageUtilities;
 import core.gui.theme.ThemeManager;
@@ -108,7 +109,8 @@ public class PlayerPositionPanel extends ImagePanel implements ItemListener, Foc
     @Override
     public void focusGained(FocusEvent event) {
         if (getSelectedPlayer() != null) {
-            PlayersTable.Companion.setSelectedPlayer(getSelectedPlayer());
+            var hoPlayersTableModel = UserColumnController.instance().getPlayerOverviewModel();
+            hoPlayersTableModel.setSelectedPlayer(getSelectedPlayer());
         }
     }
 
@@ -206,7 +208,8 @@ public class PlayerPositionPanel extends ImagePanel implements ItemListener, Foc
             }
 
             if (player != null) {
-                PlayersTable.Companion.setSelectedPlayer(player);
+                var hoPlayersTableModel = UserColumnController.instance().getPlayerOverviewModel();
+                hoPlayersTableModel.setSelectedPlayer(player);
             }
 
             //Update all other positions

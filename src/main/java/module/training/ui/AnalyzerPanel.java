@@ -31,7 +31,7 @@ import javax.swing.*;
 /**
  * Shows a table of skillups, which can be filtered using the checkboxes on the
  * side.
- * 
+ *
  * @author NetHyperon
  */
 public class AnalyzerPanel extends LazyPanel implements ActionListener {
@@ -85,7 +85,7 @@ public class AnalyzerPanel extends LazyPanel implements ActionListener {
 		updateTableModel();
         this.changesTable.refresh();
 	}
-	
+
 	/**
 	 * Sets the model for skill changes table.
 	 */
@@ -110,14 +110,15 @@ public class AnalyzerPanel extends LazyPanel implements ActionListener {
 	}
 
 	private void addListeners() {
-        PlayersTable.Companion.addPropertyChangeListener(evt -> selectPlayerFromModel());
+        var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+        playerOverviewModel.addPropertyChangeListener(evt -> selectPlayerFromModel());
         this.oldPlayersCheckBox.addChangeListener(e -> updateFilterPanel());
 		this.changesTable.getSelectionModel().addListSelectionListener(e->{
             var modelIndex = this.changesTable.getSelectedModelIndex();
             if (modelIndex > -1){
                 var tableModel = (ChangesTableModel) this.changesTable.getModel();
                 var playerSkillChange = tableModel.getValues().get(modelIndex);
-                PlayersTable.Companion.setSelectedPlayer(playerSkillChange.getPlayer());
+                playerOverviewModel.setSelectedPlayer(playerSkillChange.getPlayer());
                 this.selectPlayerFromModel();
             }
         });
@@ -133,10 +134,10 @@ public class AnalyzerPanel extends LazyPanel implements ActionListener {
 	/**
 	 * Get map of skillups for a list of players. The map will contain a list of
 	 * skillups for each skill, represented as an <code>Integer</code> as key
-	 * 
+	 *
 	 * @param players
 	 *            List of players to analyze
-	 * 
+	 *
 	 * @return Map of skillups
 	 */
 	private Map<PlayerSkill, List<PlayerSkillChange>> getSkillups(List<Player> players) {
@@ -160,10 +161,10 @@ public class AnalyzerPanel extends LazyPanel implements ActionListener {
 
 	/**
 	 * Creates a panel with a skill increases number and a checkbox.
-	 * 
+	 *
 	 * @param skillType
 	 *            skill type
-	 * 
+	 *
 	 * @return a panel
 	 */
 	private JPanel createSkillSelector(PlayerSkill skillType) {
@@ -303,7 +304,8 @@ public class AnalyzerPanel extends LazyPanel implements ActionListener {
         if (this.disableListSelectionListener) return;
         this.disableListSelectionListener = true;
 		this.changesTable.clearSelection();
-		Player player = PlayersTable.Companion.getSelectedPlayer();
+        var playerOverviewModel = UserColumnController.instance().getPlayerOverviewModel();
+		Player player = playerOverviewModel.getSelectedPlayer();
 		if (player != null) {
 			ChangesTableModel tblModel = (ChangesTableModel) this.changesTable.getModel();
 			for (int i = 0; i < tblModel.getRowCount(); i++) {
