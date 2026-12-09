@@ -1,80 +1,118 @@
 package module.training;
 
 import core.gui.comp.panel.LazyPanel;
-import core.model.TranslationFacility;
+import core.gui.comp.tabbedPane.HOTabbedPane;
 import core.model.UserParameter;
-import module.training.ui.*;
+import module.training.ui.AnalyzerPanel;
+import module.training.ui.EffectPanel;
+import module.training.ui.OutputPanel;
+import module.training.ui.PlayerDetailPanel;
+import module.training.ui.TrainingDevelopmentPanel;
+import module.training.ui.TrainingPanel;
+import module.training.ui.TrainingPredictionPanel;
 import module.training.ui.model.TrainingModel;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
 
 public class TrainingModulePanel extends LazyPanel {
 
-	private TrainingModel model;
-	private OutputPanel trainingProgressPanel;
+    private TrainingModel model;
+    private OutputPanel trainingProgressPanel;
     private TrainingPredictionPanel trainingPredictionPanel;
     private AnalyzerPanel trainingAnalyzerPanel;
     private EffectPanel trainingEffectPanel;
     private TrainingPanel trainingPanel;
     private TrainingDevelopmentPanel trainingDevelopmentPanel;
 
+    /**
+     * Mapping translation key (which is also used as tabId) to the JPanel
+     */
+    private final Map<String, HOTabbedPane.HOTabComponent> tabComponents = new LinkedHashMap<>();
+    private HOTabbedPane tabbedPane;
+
     @Override
-	protected void initialize() {
-		this.model = new TrainingModel();
-		this.trainingProgressPanel = new OutputPanel(this.model);
-        this.trainingPredictionPanel =  new TrainingPredictionPanel(this.model);
-        this.trainingAnalyzerPanel =  new AnalyzerPanel();
-        this.trainingEffectPanel =  new EffectPanel();
+    protected void initialize() {
+        model = new TrainingModel();
+        trainingProgressPanel = new OutputPanel(this.model);
+        trainingPredictionPanel = new TrainingPredictionPanel(this.model);
+        trainingAnalyzerPanel = new AnalyzerPanel();
+        trainingEffectPanel = new EffectPanel();
+
+        tabComponents.put("progress", new HOTabbedPane.HOTabComponent("Training", trainingProgressPanel));
+        tabComponents.put("prediction", new HOTabbedPane.HOTabComponent("MainPanel.Prediction", trainingPredictionPanel));
+        tabComponents.put("analyzer", new HOTabbedPane.HOTabComponent( "MainPanel.Analyzer", trainingAnalyzerPanel));
+        tabComponents.put("effect", new HOTabbedPane.HOTabComponent("MainPanel.Effect", trainingEffectPanel));
+
         initComponents();
-		registerRefreshable(true);
-	}
+        registerRefreshable(true);
+    }
 
-	@Override
-	protected void update() {
-		this.model.resetFutureTrainings();
-	}
+    @Override
+    protected void update() {
+        this.model.resetFutureTrainings();
+    }
 
-	private void initComponents() {
-		setLayout(new BorderLayout());
+    private void initComponents() {
+        setLayout(new BorderLayout());
 
-		this.trainingDevelopmentPanel = new TrainingDevelopmentPanel(this.model);
-		JSplitPane bottomPanel = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, trainingDevelopmentPanel,
-				new JScrollPane(new PlayerDetailPanel(this.model)));
-		UserParameter.instance().training_bottomSplitPane.init(bottomPanel);
+        this.trainingDevelopmentPanel = new TrainingDevelopmentPanel(this.model);
+        JSplitPane bottomPanel = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, trainingDevelopmentPanel,
+            new JScrollPane(new PlayerDetailPanel(this.model)));
+        UserParameter.instance().training_bottomSplitPane.init(bottomPanel);
 
-		JTabbedPane tabbedPane = new JTabbedPane();
-		tabbedPane.addTab(TranslationFacility.tr("Training"), this.trainingProgressPanel);
-		tabbedPane.addTab(TranslationFacility.tr("MainPanel.Prediction"), this.trainingPredictionPanel);
-		tabbedPane.addTab(TranslationFacility.tr("MainPanel.Analyzer"), this.trainingAnalyzerPanel);
-		tabbedPane.addTab(TranslationFacility.tr("MainPanel.Effect"), this.trainingEffectPanel);
+        tabbedPane = new HOTabbedPane("Training") {
+            @Override
+            protected Optional<HOTabComponent> findComponent(String tabId) {
+                var tabComponent = tabComponents.get(tabId);
+                if (tabComponent == null) {
+                    return Optional.empty();
+                }
+                return Optional.of(tabComponent);
+            }
+        };
+        tabbedPane.restoreTabs();
 
-		JSplitPane splitPanel = new JSplitPane(JSplitPane.VERTICAL_SPLIT, tabbedPane, bottomPanel);
-		UserParameter.instance().training_mainSplitPane.init(splitPanel);
+        tabComponents.forEach((tabId, value) -> tabbedPane.addHOTab(tabId, value.component(), value.titleTranslationKey()));
+
+        JSplitPane splitPanel = new JSplitPane(JSplitPane.VERTICAL_SPLIT, tabbedPane, bottomPanel);
+        UserParameter.instance().training_mainSplitPane.init(splitPanel);
 
         this.trainingPanel = new TrainingPanel(this.model);
-		JSplitPane mainPanel = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, splitPanel, trainingPanel);
-		UserParameter.instance().training_rightSplitPane.init(mainPanel);
-		mainPanel.setResizeWeight(0.8);
+        JSplitPane mainPanel = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, splitPanel, trainingPanel);
+        UserParameter.instance().training_rightSplitPane.init(mainPanel);
+        mainPanel.setResizeWeight(0.8);
 
-		mainPanel.setOpaque(false);
-		add(mainPanel, BorderLayout.CENTER);
-	}
+        mainPanel.setOpaque(false);
+        add(mainPanel, BorderLayout.CENTER);
+    }
 
-	public void storeUserSettings() {
-        if (this.trainingProgressPanel != null)
+    public void storeUserSettings() {
+        if (this.trainingProgressPanel != null) {
             this.trainingProgressPanel.storeUserSettings();
-        if (this.trainingAnalyzerPanel != null)
+        }
+        if (this.trainingAnalyzerPanel != null) {
             this.trainingAnalyzerPanel.storeUserSettings();
-        if (this.trainingPredictionPanel != null)
+        }
+        if (this.trainingPredictionPanel != null) {
             this.trainingPredictionPanel.storeUserSettings();
-        if (this.trainingEffectPanel != null)
+        }
+        if (this.trainingEffectPanel != null) {
             this.trainingEffectPanel.storeUserSettings();
-        if (this.trainingPanel != null){
+        }
+        if (this.trainingPanel != null) {
             this.trainingPanel.storeUserSettings();
         }
-        if (this.trainingDevelopmentPanel != null){
+        if (this.trainingDevelopmentPanel != null) {
             this.trainingDevelopmentPanel.storeUserSettings();
         }
-	}
+
+        if (this.tabbedPane != null) {
+            tabbedPane.storeHOTabInfo();
+        }
+    }
 }
