@@ -2,7 +2,6 @@ package module.training;
 
 import core.gui.comp.panel.LazyPanel;
 import core.gui.comp.tabbedPane.HOTabbedPane;
-import core.model.TranslationFacility;
 import core.model.UserParameter;
 import module.training.ui.AnalyzerPanel;
 import module.training.ui.EffectPanel;
