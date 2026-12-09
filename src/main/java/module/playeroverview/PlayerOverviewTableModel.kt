@@ -3,6 +3,7 @@ package module.playeroverview
 import core.db.DBManager
 import core.gui.comp.table.HOPlayersTableModel
 import core.gui.comp.table.PlayerCheckBoxColumn
+import core.gui.comp.table.PlayerModel
 import core.gui.comp.table.UserColumn
 import core.gui.model.*
 import core.model.HOVerwaltung
@@ -13,15 +14,7 @@ class NationalProspectPlayerOverviewTableModel(id: UserColumnController.ColumnMo
     PlayerOverviewTableModel(id, name) {
 
     init {
-        refreshPlayers()
-    }
-
-    override fun refreshPlayers() {
-        this.players = HOVerwaltung.instance().model.nationalProspectPlayers
-    }
-
-    override fun loadPlayers(hrfId: Int): MutableList<Player> {
-        return DBManager.instance().loadPlayer(hrfId, true)
+        this.playerModel = PlayerModel({ HOVerwaltung.instance().model.nationalProspectPlayers })
     }
 }
 
