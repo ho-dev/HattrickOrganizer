@@ -4,7 +4,7 @@ import core.HO;
 import core.db.DBManager;
 import core.file.hrf.HRFImport;
 import core.gui.comp.panel.ImagePanel;
-import core.gui.comp.tabbedPane.HOTabbedPane;
+import core.gui.comp.tabbedPane.HOModulesTabbedPane;
 import core.gui.theme.HOIconName;
 import core.gui.theme.ImageUtilities;
 import core.gui.theme.ThemeManager;
@@ -57,7 +57,7 @@ public final class HOMainFrame extends JFrame implements Refreshable {
 	public static final AtomicBoolean launching = new AtomicBoolean(false);
 
 	// Components
-	private HOTabbedPane hoTabbedPane;
+	private HOModulesTabbedPane hoTabbedPane;
 
 	private final Vector<String> m_vOptionPanelNames = new Vector<>();
 	private final Vector<JPanel> m_vOptionPanels = new Vector<>();
@@ -209,7 +209,7 @@ public final class HOMainFrame extends JFrame implements Refreshable {
 	}
 
 	public void setInformationCompleted() {
-		setInformation(Helper.getTranslation("ls.update_status.complete"), -100);
+		setInformation(TranslationFacility.tr("ls.update_status.complete"), -100);
 	}
 
 	public void setInformation(String information, int progress) {
@@ -235,7 +235,7 @@ public final class HOMainFrame extends JFrame implements Refreshable {
 		return ((PlayerOverviewPanel) getTabbedPane().getModulePanel(IModule.PLAYEROVERVIEW));
 	}
 
-	public HOTabbedPane getTabbedPane() {
+	public HOModulesTabbedPane getTabbedPane() {
 		return hoTabbedPane;
 	}
 
@@ -324,7 +324,8 @@ public final class HOMainFrame extends JFrame implements Refreshable {
 
 		getContentPane().setLayout(new BorderLayout());
 
-		hoTabbedPane = new HOTabbedPane();
+		hoTabbedPane = new HOModulesTabbedPane();
+        hoTabbedPane.restoreTabs();
 
 		IModule[] activeModules = ModuleManager.instance().getModules(true);
 		for (IModule module : activeModules) {
@@ -472,7 +473,7 @@ public final class HOMainFrame extends JFrame implements Refreshable {
 			var from = HODateTime.now().minus(128 * 7, ChronoUnit.DAYS);
 			if (JOptionPane.showConfirmDialog(this,
 				TranslationFacility.tr("Subskill.Recalc.Full") + "\n" + TranslationFacility.tr("subskill.Recalc.Start"),
-				Helper.getTranslation("ls.menu.file.subskillrecalculation"), JOptionPane.YES_NO_OPTION) == JOptionPane.OK_OPTION) {
+                TranslationFacility.tr("ls.menu.file.subskillrecalculation"), JOptionPane.YES_NO_OPTION) == JOptionPane.OK_OPTION) {
 				HOVerwaltung.instance().recalcSubskills(true, from.toDbTimestamp());
 			}
 		});
@@ -487,7 +488,7 @@ public final class HOMainFrame extends JFrame implements Refreshable {
 					TranslationFacility.tr("subskill.Recalc.1stTrainingweek") + ": " +
 					from.toLocalHTWeek().getDisplayString() + "\n" +
 					TranslationFacility.tr("subskill.Recalc.Start"),
-				Helper.getTranslation("ls.menu.file.subskillrecalculation7weeks"), JOptionPane.YES_NO_OPTION) == JOptionPane.OK_OPTION) {
+                TranslationFacility.tr("ls.menu.file.subskillrecalculation7weeks"), JOptionPane.YES_NO_OPTION) == JOptionPane.OK_OPTION) {
 				HOVerwaltung.instance().recalcSubskills(true, from.toDbTimestamp());
 			}
 		});
@@ -672,6 +673,8 @@ public final class HOMainFrame extends JFrame implements Refreshable {
 		for (var module : ModuleManager.instance().getModules(true)) {
 			module.storeUserSettings();
 		}
+
+        getTabbedPane().storeHOTabInfo();
 
 		DBManager.instance().saveUserParameter();
 	}

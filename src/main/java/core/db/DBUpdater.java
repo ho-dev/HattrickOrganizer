@@ -115,6 +115,9 @@ final class DBUpdater {
             dbManager.getTable(WorldDetailsTable.TABLENAME).tryAddColumn("LEAGUE_SYSTEM_ID", SQL_INTEGER);
         }
 
+        var hoTabInfoTable = dbManager.getTable(HOTabInfoTable.TABLENAME);
+        hoTabInfoTable.createTable();
+
         var playerTable = dbManager.getTable(SpielerTable.TABLENAME);
         if (playerTable.tryAddColumn("TeamId", SQL_INTEGER)) {
             playerTable.tryAddColumn("TeamName", "VARCHAR(512)");
@@ -123,7 +126,7 @@ final class DBUpdater {
 		updateDBVersion(dbVersion, 1100);
 	}
 
-	private void updateDBv1000(int dbVersion) throws  SQLException {
+    private void updateDBv1000(int dbVersion) throws  SQLException {
 
         var economyTable = dbManager.getTable(EconomyTable.TABLENAME);
         for (var column : economyTable.getColumns()) {

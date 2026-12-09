@@ -20,8 +20,8 @@ public final class PlayerOverviewModule extends DefaultModule {
 	}
 
 	@Override
-	public String getDescription() {
-		return TranslationFacility.tr("Spieleruebersicht");
+	public String getTranslationKey() {
+		return "Spieleruebersicht";
 	}
 
 	@Override
