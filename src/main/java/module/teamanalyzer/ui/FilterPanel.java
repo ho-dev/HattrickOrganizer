@@ -14,9 +14,6 @@ import org.jetbrains.annotations.NotNull;
 import javax.swing.*;
 import java.awt.*;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Panel to filter and download opponent's matches.
@@ -219,30 +216,21 @@ public class FilterPanel extends JPanel {
 
 	class DownloadMatchesWorker extends SwingWorker<Object, Object> {
 		protected Object doInBackground() {
-			ExecutorService downloadExecutor = Executors.newCachedThreadPool();
-			downloadButton.setEnabled(false);
-			// Trigger event in a separate thread to avoid Button UI from being blocked.
-			HOLogger.instance().log(getClass(), "Update for Team " + SystemManager.getActiveTeamId());
+            downloadButton.setEnabled(false);
+            // Trigger event in a separate thread to avoid Button UI from being blocked.
+            HOLogger.instance().log(getClass(), "Update for Team " + SystemManager.getActiveTeamId());
 
-			// Load squad info of all teams
-			try {
-				for (var team : TeamManager.getTeams()) {
-					downloadExecutor.execute(() -> HattrickManager.downloadPlayers(team.getTeamId()));
-				}
-
-				downloadExecutor.execute(() ->
-						HattrickManager.downloadMatches(SystemManager.getActiveTeamId(), TeamAnalyzerPanel.filter));
-			} finally {
-				downloadExecutor.shutdown();
-				try {
-					downloadExecutor.awaitTermination(30, TimeUnit.SECONDS);
-					analyzeButton.setEnabled(true);
-				} catch (Exception ee) {
-					HOLogger.instance().error(FilterPanel.class, "Error awaiting termination: "  + ee.getMessage());
-				}
-			}
-			return null;
-		}
+            // Load squad info of all teams
+            try {
+                for (var team : TeamManager.getTeams()) {
+                    HattrickManager.downloadPlayers(team.getTeamId());
+                }
+                HattrickManager.downloadMatches(SystemManager.getActiveTeamId(), TeamAnalyzerPanel.filter);
+            } finally {
+                analyzeButton.setEnabled(true);
+            }
+            return null;
+        }
 
 		protected void done() {
 			try {
