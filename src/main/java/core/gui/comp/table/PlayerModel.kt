@@ -1,6 +1,5 @@
 package core.gui.comp.table
 
-import core.model.HOVerwaltung
 import core.model.player.Player
 import java.beans.PropertyChangeListener
 import java.beans.PropertyChangeSupport
@@ -22,10 +21,6 @@ class PlayerModel(val operation: ()->List<Player>) {
 
     var selectedPlayer: Player? = null
         get() {
-//            val rowIndex = table!!.selectedRow
-//            if (rowIndex >= 0 && rowIndex < this.rowCount) {
-//                return players[table!!.convertRowIndexToModel(rowIndex)]
-//            }
             return field
         }
         set(player) {
@@ -35,22 +30,6 @@ class PlayerModel(val operation: ()->List<Player>) {
                 firePropertyChanged(oldSelection, player)
             }
         }
-
-
-//    private var selectedPlayer: Player? = null
-
-//    fun setSelectedPlayer(player: Player?){
-//        if ( player != selectedPlayer){
-//            val oldSelection = selectedPlayer
-//            selectedPlayer = player
-//            firePropertyChanged(oldSelection, player)
-//        }
-//    }
-//
-//    fun getSelectedPlayer() : Player?{
-//        return selectedPlayer
-//    }
-
 
     open fun refreshPlayers(){
         players = operation()

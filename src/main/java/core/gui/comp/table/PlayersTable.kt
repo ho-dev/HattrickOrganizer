@@ -8,37 +8,6 @@ import javax.swing.event.ListSelectionEvent
 class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fixedColumnsCount: Int = 1) :
     FixedColumnsTable(tableModel, fixedColumnsCount), PropertyChangeListener {
 
-//        companion object {
-//
-//            private val propertyChangeSupport : PropertyChangeSupport = PropertyChangeSupport(this)
-//
-//            fun addPropertyChangeListener(listener: PropertyChangeListener?) {
-//                propertyChangeSupport.addPropertyChangeListener(listener)
-//            }
-//
-//            fun removePropertyChangeListener(listener: PropertyChangeListener?) {
-//                propertyChangeSupport.removePropertyChangeListener(listener)
-//            }
-//
-//            fun firePropertyChanged(oldSelection: Player?, newSelection: Player?){
-//                propertyChangeSupport.firePropertyChange("SelectedPlayer", oldSelection, newSelection)
-//            }
-//
-//            private var selectedPlayer: Player? = null
-//
-//            fun setSelectedPlayer(player: Player?){
-//                if ( player != selectedPlayer){
-//                    val oldSelection = selectedPlayer
-//                    selectedPlayer = player
-//                    firePropertyChanged(oldSelection, player)
-//                }
-//            }
-//
-//            fun getSelectedPlayer() : Player?{
-//                return selectedPlayer
-//            }
-//        }
-
     private fun getPlayers() : List<Player>{
         val hoPlayersTableModel = this.model as HOPlayersTableModel
         return hoPlayersTableModel.getPlayers()
@@ -56,9 +25,6 @@ class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fi
                         hoPlayersTableModel.setSelectedPlayer(players.get(modelIndex))
                     }
                 }
-//                else if (hoPlayersTableModel.getSelectedPlayer() != null) {
-//                    hoPlayersTableModel.setSelectedPlayer(selectedPlayer)
-//                }
             }
         }
         val hoPlayersTableModel = this.model as HOPlayersTableModel

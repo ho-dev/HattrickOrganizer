@@ -18,7 +18,7 @@ import java.util.Optional;
 public class HallOfFameTableModel extends HOPlayersTableModel {
     public HallOfFameTableModel(UserColumnController.ColumnModelId columnModelId) {
         super(columnModelId, "ls.hof");
-        var playerModel = new PlayerModel(() -> HOVerwaltung.instance().getModel().getNationalProspectPlayers());
+        var playerModel = new PlayerModel(() -> HOVerwaltung.instance().getModel().getHallOfFamePlayers());
         setProtectedPlayerModel(playerModel);
 
         var newColumns = new ArrayList<>(List.of(
