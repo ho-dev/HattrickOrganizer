@@ -3,28 +3,51 @@ package core.gui.comp.table
 import core.gui.model.UserColumnController.ColumnModelId
 import core.model.HOVerwaltung
 import core.model.player.Player
+import java.beans.PropertyChangeListener
 
 abstract class HOPlayersTableModel(id: ColumnModelId, name: String) : HOTableModel(id, name) {
+    companion object {
+        val standardPlayerModel: PlayerModel = PlayerModel({ HOVerwaltung.instance().getModel().currentPlayers })
+    }
+
+    protected var protectedPlayerModel: PlayerModel? = null
+
+    fun getPlayerModel(): PlayerModel {
+        if (protectedPlayerModel == null) {
+            protectedPlayerModel = standardPlayerModel
+        }
+        return protectedPlayerModel!!
+    }
+
+    fun getPlayers(): List<Player> {
+        return getPlayerModel().players
+    }
+
+    fun getSelectedPlayer(): Player? {
+        return getPlayerModel().selectedPlayer
+    }
+
+    fun setSelectedPlayer(player: Player) {
+        getPlayerModel().selectedPlayer = player
+    }
+
     fun refresh() {
-        refreshPlayers()
+        protectedPlayerModel?.refreshPlayers()
         initData()
     }
 
-    open fun refreshPlayers(){
-        players = HOVerwaltung.instance().model.currentPlayers
+    fun addPropertyChangeListener(listener: PropertyChangeListener?) {
+        getPlayerModel().addPropertyChangeListener(listener)
     }
 
-    open fun getModelIndex(player: Player?) : Int {
-        return players.indexOf(player)
+    open fun getModelIndex(player: Player?): Int {
+        return getPlayerModel().getModelIndex(player)
     }
 
-    open fun getPlayer(index : Int) : Player?{
-        if (index > -1 && index < players.size) {
-            return players[index]
+    open fun getPlayer(i: Int): Player? {
+        if (i >= 0 && i < getPlayerModel().players.size) {
+            return getPlayerModel().players[i]
         }
         return null
     }
-
-    var players: List<Player> = HOVerwaltung.instance().getModel().currentPlayers
-
 }

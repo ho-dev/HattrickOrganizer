@@ -1,5 +1,7 @@
 package module.playeroverview;
 
+import core.gui.model.UserColumnController;
+import core.model.TranslationFacility;
 import core.module.DefaultModule;
 
 import javax.swing.*;
@@ -24,7 +26,7 @@ public final class PlayerOverviewModule extends DefaultModule {
 
 	@Override
 	public JPanel createTabPanel() {
-		overviewPanel = new PlayerOverviewPanel();
+		overviewPanel = new PlayerOverviewPanel(UserColumnController.instance().getPlayerOverviewModel());
 		return overviewPanel;
 	}
 

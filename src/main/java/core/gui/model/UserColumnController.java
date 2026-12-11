@@ -4,6 +4,7 @@ import core.db.DBManager;
 import core.gui.comp.table.HOTableModel;
 import module.halloffame.HallOfFameTableModel;
 import module.matches.statistics.MatchesOverviewColumnModel;
+import module.playeroverview.NationalProspectPlayerOverviewTableModel;
 import module.playeroverview.PlayerOverviewTableModel;
 import module.specialevents.SpecialEventsTableModel;
 import module.teamanalyzer.ui.RecapPanelTableModel;
@@ -53,7 +54,8 @@ public final class UserColumnController {
         TRAININGSETTINGSFUTURE(19),
         TRAININGSETTINGSPAST(20),
         TRAININGEFFECT(21),
-        HALL_OF_FAME(22);
+        HALL_OF_FAME(22),
+        NTPROSPECTPLAYERS(23);
 
 		private final int value;
 		ColumnModelId(int value){this.value=value;}
@@ -71,6 +73,8 @@ public final class UserColumnController {
 
 	/** model for player overview **/
 	private PlayerOverviewTableModel playerOverviewColumnModel	= null;
+
+    private NationalProspectPlayerOverviewTableModel ntProspectPlayersColumnModel = null;
 
 	/** model for lineup table **/
 	private PlayerOverviewTableModel lineupColumnModel			= null;
@@ -248,18 +252,25 @@ public final class UserColumnController {
 		return playerOverviewColumnModel;
 	}
 
-	/**
-	 *
-	 * @return LineupColumnModel
-	 */
-	public PlayerOverviewTableModel getLineupModel(){
-		if(lineupColumnModel == null){
-			lineupColumnModel = new PlayerOverviewTableModel(ColumnModelId.LINEUP, "Aufstellung");
-		}
-		return lineupColumnModel;
-	}
+    public NationalProspectPlayerOverviewTableModel getNTProspectPlayerOverviewModel(){
+        if(ntProspectPlayersColumnModel == null){
+            ntProspectPlayersColumnModel = new NationalProspectPlayerOverviewTableModel(ColumnModelId.NTPROSPECTPLAYERS, "NTProspectPlayers");
+        }
+        return ntProspectPlayersColumnModel;
+    }
 
-	/**
+    /**
+     *
+     * @return LineupColumnModel
+     */
+    public PlayerOverviewTableModel getLineupModel(){
+        if(lineupColumnModel == null){
+            lineupColumnModel = new PlayerOverviewTableModel(ColumnModelId.LINEUP, "Aufstellung");
+        }
+        return lineupColumnModel;
+    }
+
+    /**
 	 * return all model as Vector
 	 * @return HOTableModels
 	 */

@@ -305,6 +305,13 @@ class TestPersistenceManager : PersistenceManager {
 
     override fun deleteHOTabInfo(list: List<HOTabInfo?>?) {
     }
+
+    override fun loadPlayer(
+        hrfId: Int,
+        isNationalProspect: Boolean
+    ): List<Player?>? {
+        return emptyList()
+    }
 }
 
 class HOModelBuilder {

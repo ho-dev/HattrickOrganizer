@@ -39,6 +39,7 @@ public class HRFStringBuilder {
     private StringBuilder lastLineupStringBuilder;
     private StringBuilder lineupStringBuilder;
     private StringBuilder playersStringBuilder;
+    private StringBuilder prospectPlayersStringBuilder;
     private StringBuilder youthPlayersStringBuilder;
     private StringBuilder teamStringBuilder;
     private StringBuilder leagueStringBuilder;
@@ -56,6 +57,7 @@ public class HRFStringBuilder {
         if (economyStringBuilder != null) ret.append(economyStringBuilder);
         if (arenaStringBuilder != null) ret.append(arenaStringBuilder);
         if (playersStringBuilder != null) ret.append(playersStringBuilder);
+        if (prospectPlayersStringBuilder != null) ret.append(prospectPlayersStringBuilder);
         if (youthPlayersStringBuilder != null) ret.append(youthPlayersStringBuilder);
         if (xtraStringBuilder != null) ret.append(xtraStringBuilder);
         if (lastLineupStringBuilder != null) ret.append(lastLineupStringBuilder);
@@ -264,7 +266,7 @@ public class HRFStringBuilder {
             if (matchLineupTeam != null ) {
                 appendKeyValue(lastLineupStringBuilder, "installning", MatchTeamAttitude.toInt(matchLineupTeam.getMatchTeamAttitude()));
                 appendKeyValue(lastLineupStringBuilder, "tactictype", MatchTacticType.toInt(matchLineupTeam.getMatchTacticType()));
-                // The field is coachmodifier in matchOrders and StyleOfPlay in MatchLineup
+                // The field is coach modifier in matchOrders and StyleOfPlay in MatchLineup
                 // but we both named it styleOfPlay
                 appendKeyValue(lastLineupStringBuilder, "styleOfPlay", StyleOfPlay.toInt(matchLineupTeam.getStyleOfPlay()));
                 appendKeyValue(lastLineupStringBuilder, "keeper", getPlayerIdByPositionValue(matchLineupTeam, IMatchRoleID.keeper));
@@ -444,78 +446,8 @@ public class HRFStringBuilder {
      */
     public void createPlayers(MatchLineupTeam matchLineupTeam, List<SafeInsertMap> playersData) {
         playersStringBuilder = new StringBuilder();
-        for (int i = 0; (playersData != null) && (i < playersData.size()); i++) {
-            var ht = playersData.get(i);
-
-            playersStringBuilder.append("[player").append(ht.get("PlayerID")).append("]\n");
-
-            var firstName = ht.get("FirstName");
-            var lastName = ht.get("LastName");
-            var nickName = ht.get("NickName");
-            if (nickName != null && !nickName.isEmpty()) {
-                appendKeyValue(playersStringBuilder, "name", firstName + " '" + nickName + "' " + lastName);
-            } else {
-                appendKeyValue(playersStringBuilder, "name", firstName + " " + lastName);
-            }
-            appendKeyValue(playersStringBuilder, "firstname", ht.get("FirstName"));
-            appendKeyValue(playersStringBuilder, "nickname", ht.get("NickName"));
-            appendKeyValue(playersStringBuilder, "lastname", ht.get("LastName"));
-            appendKeyValue(playersStringBuilder, "ald", ht.get("Age"));
-            appendKeyValue(playersStringBuilder, "agedays", ht.get("AgeDays"));
-            appendKeyValue(playersStringBuilder, "arrivaldate", ht.get("ArrivalDate"));
-            appendKeyValue(playersStringBuilder, "ska", ht.get("InjuryLevel"));
-            appendKeyValue(playersStringBuilder, "for", ht.get("PlayerForm"));
-            appendKeyValue(playersStringBuilder, "uth", ht.get("StaminaSkill"));
-            appendKeyValue(playersStringBuilder, "spe", ht.get("PlaymakerSkill"));
-            appendKeyValue(playersStringBuilder, "mal", ht.get("ScorerSkill"));
-            appendKeyValue(playersStringBuilder, "fra", ht.get("PassingSkill"));
-            appendKeyValue(playersStringBuilder, "ytt", ht.get("WingerSkill"));
-            appendKeyValue(playersStringBuilder, "fas", ht.get("SetPiecesSkill"));
-            appendKeyValue(playersStringBuilder, "bac", ht.get("DefenderSkill"));
-            appendKeyValue(playersStringBuilder, "mlv", ht.get("KeeperSkill"));
-            appendKeyValue(playersStringBuilder, "rut", ht.get("Experience"));
-            appendKeyValue(playersStringBuilder, "loy", ht.get("Loyalty"));
-            appendKeyValue(playersStringBuilder, "homegr", ht.get("MotherClubBonus"));
-            appendKeyValue(playersStringBuilder, "led", ht.get("Leadership"));
-            appendKeyValue(playersStringBuilder, "sal", ht.get("Salary"));
-            appendKeyValue(playersStringBuilder, "mkt", ht.get("MarketValue"));
-            appendKeyValue(playersStringBuilder, "gev", ht.get("CareerGoals"));
-            appendKeyValue(playersStringBuilder, "gtl", ht.get("LeagueGoals"));
-            appendKeyValue(playersStringBuilder, "gtc", ht.get("CupGoals"));
-            appendKeyValue(playersStringBuilder, "gtt", ht.get("FriendliesGoals"));
-            appendKeyValue(playersStringBuilder, "GoalsCurrentTeam", ht.get("GoalsCurrentTeam"));
-            appendKeyValue(playersStringBuilder, "CareerAssists", ht.get("CareerAssists"));
-            appendKeyValue(playersStringBuilder, "AssistsCurrentTeam", ht.get("AssistsCurrentTeam"));
-            appendKeyValue(playersStringBuilder, GENDER_ID, ht.get(GENDER_ID));
-            appendKeyValue(playersStringBuilder, "MatchesCurrentTeam", ht.get("MatchesCurrentTeam"));
-            appendKeyValue(playersStringBuilder, "hat", ht.get("CareerHattricks"));
-            appendKeyValue(playersStringBuilder, "CountryID", ht.get("CountryID"));
-            appendKeyValue(playersStringBuilder, "warnings", ht.get("Cards"));
-            appendKeyValue(playersStringBuilder, "speciality", ht.get("Specialty"));
-            appendKeyValue(playersStringBuilder, "specialityLabel", PlayerSpeciality.toString(ToInteger(ht.get("Specialty"))));
-            appendKeyValue(playersStringBuilder, "gentleness", ht.get("Agreeability"));
-            appendKeyValue(playersStringBuilder, "gentlenessLabel", PlayerAgreeability.toString(ToInteger(ht.get("Agreeability"))));
-            appendKeyValue(playersStringBuilder, "honesty", ht.get("Honesty"));
-            appendKeyValue(playersStringBuilder, "honestyLabel", PlayerHonesty.toString(ToInteger(ht.get("Honesty"))));
-            appendKeyValue(playersStringBuilder, "Aggressiveness", ht.get("Aggressiveness"));
-            appendKeyValue(playersStringBuilder, "AggressivenessLabel", PlayerAggressiveness.toString(ToInteger(ht.get("Aggressiveness"))));
-
-            appendKeyValue(playersStringBuilder, "TrainerType", ht.get("TrainerType"));
-            appendKeyValue(playersStringBuilder, "ContractDate", ht.get("ContractDate"));
-            appendKeyValue(playersStringBuilder, "Cost", ht.get("Cost"));
-            appendKeyValue(playersStringBuilder, "TrainerSkillLevel", ht.get("TrainerSkillLevel"));
-            appendKeyValue(playersStringBuilder, "TrainerStatus", ht.get("TrainerStatus"));
-
-            appendKeyValue(playersStringBuilder, "LastMatch_Date", ht.get("LastMatch_Date"));
-            appendKeyValue(playersStringBuilder, "LastMatch_Rating", ht.get("LastMatch_Rating"));
-            appendKeyValue(playersStringBuilder, "LastMatch_id", ht.get("LastMatch_id"));
-            appendKeyValue(playersStringBuilder, "LastMatch_PositionCode", ht.get("LastMatch_PositionCode"));
-            appendKeyValue(playersStringBuilder, "LastMatch_PlayedMinutes", ht.get("LastMatch_PlayedMinutes"));
-            appendKeyValue(playersStringBuilder, "LastMatch_RatingEndOfGame", ht.get("LastMatch_RatingEndOfGame"));
-
-            String lastMatchType = ht.getOrDefault("LastMatch_Type", "0");
-            appendKeyValue(playersStringBuilder, "LastMatch_Type", lastMatchType);
-
+        for (var ht : playersData) {
+            addPlayerToStringBuilder(playersStringBuilder, "player", ht);
             var rating = 0;
             if (matchLineupTeam != null){
                 var playerId = ToInteger(ht.get("PlayerID"));
@@ -527,19 +459,100 @@ public class HRFStringBuilder {
                 }
             }
             appendKeyValue(playersStringBuilder, "rating", String.valueOf(rating));
-            appendKeyValueIfNotNull(ht, playersStringBuilder, "PlayerNumber", "");
+        }
+    }
 
-            appendKeyValue(playersStringBuilder, "TransferListed", ht.get("TransferListed"));
-            appendKeyValue(playersStringBuilder, "NationalTeamID", ht.get("NationalTeamID"));
-            appendKeyValue(playersStringBuilder, "Caps", ht.get("Caps"));
-            appendKeyValue(playersStringBuilder, "CapsU20", ht.get("CapsU20"));
-            appendKeyValue(playersStringBuilder, "PlayerCategoryId", ht.get("PlayerCategoryId"));
-            // We transport all data through the hrf file.
-            // We have to replace the new lines
-            appendKeyValue(playersStringBuilder, "Statement", serializeMultiLine(ht.get("Statement")));
-            appendKeyValue(playersStringBuilder, "OwnerNotes", serializeMultiLine(ht.get("OwnerNotes")));
+    private void addPlayerToStringBuilder(StringBuilder stringBuilder, String prefix, SafeInsertMap ht) {
+        stringBuilder.append("[").append(prefix).append(ht.get("PlayerID")).append("]\n");
 
-            appendKeyValueIfNotNull(ht, playersStringBuilder, "LineupDisabled", "false");
+        var firstName = ht.get("FirstName");
+        var lastName = ht.get("LastName");
+        var nickName = ht.get("NickName");
+        if (nickName != null && !nickName.isEmpty()) {
+            appendKeyValue(stringBuilder, "name", firstName + " '" + nickName + "' " + lastName);
+        } else {
+            appendKeyValue(stringBuilder, "name", firstName + " " + lastName);
+        }
+        appendKeyValue(stringBuilder, "firstname", ht.get("FirstName"));
+        appendKeyValue(stringBuilder, "nickname", ht.get("NickName"));
+        appendKeyValue(stringBuilder, "lastname", ht.get("LastName"));
+        // NT team shows team name of the player
+        appendKeyValue(stringBuilder, "TeamID", ht.get("TeamID"));
+        appendKeyValue(stringBuilder, "TeamName", ht.get("TeamName"));
+        appendKeyValue(stringBuilder, "ald", ht.get("Age"));
+        appendKeyValue(stringBuilder, "agedays", ht.get("AgeDays"));
+        appendKeyValue(stringBuilder, "arrivaldate", ht.get("ArrivalDate"));
+        appendKeyValue(stringBuilder, "ska", ht.get("InjuryLevel"));
+        appendKeyValue(stringBuilder, "for", ht.get("PlayerForm"));
+        appendKeyValue(stringBuilder, "uth", ht.get("StaminaSkill"));
+        appendKeyValue(stringBuilder, "spe", ht.get("PlaymakerSkill"));
+        appendKeyValue(stringBuilder, "mal", ht.get("ScorerSkill"));
+        appendKeyValue(stringBuilder, "fra", ht.get("PassingSkill"));
+        appendKeyValue(stringBuilder, "ytt", ht.get("WingerSkill"));
+        appendKeyValue(stringBuilder, "fas", ht.get("SetPiecesSkill"));
+        appendKeyValue(stringBuilder, "bac", ht.get("DefenderSkill"));
+        appendKeyValue(stringBuilder, "mlv", ht.get("KeeperSkill"));
+        appendKeyValue(stringBuilder, "rut", ht.get("Experience"));
+        appendKeyValue(stringBuilder, "loy", ht.get("Loyalty"));
+        appendKeyValue(stringBuilder, "homegr", ht.get("MotherClubBonus"));
+        appendKeyValue(stringBuilder, "led", ht.get("Leadership"));
+        appendKeyValue(stringBuilder, "sal", ht.get("Salary"));
+        appendKeyValue(stringBuilder, "mkt", ht.get("MarketValue"));
+        appendKeyValue(stringBuilder, "gev", ht.get("CareerGoals"));
+        appendKeyValue(stringBuilder, "gtl", ht.get("LeagueGoals"));
+        appendKeyValue(stringBuilder, "gtc", ht.get("CupGoals"));
+        appendKeyValue(stringBuilder, "gtt", ht.get("FriendliesGoals"));
+        appendKeyValue(stringBuilder, "GoalsCurrentTeam", ht.get("GoalsCurrentTeam"));
+        appendKeyValue(stringBuilder, "CareerAssists", ht.get("CareerAssists"));
+        appendKeyValue(stringBuilder, "AssistsCurrentTeam", ht.get("AssistsCurrentTeam"));
+        appendKeyValue(stringBuilder, GENDER_ID, ht.get(GENDER_ID));
+        appendKeyValue(stringBuilder, "MatchesCurrentTeam", ht.get("MatchesCurrentTeam"));
+        appendKeyValue(stringBuilder, "hat", ht.get("CareerHattricks"));
+        appendKeyValue(stringBuilder, "CountryID", ht.get("CountryID"));
+        appendKeyValue(stringBuilder, "warnings", ht.get("Cards"));
+        appendKeyValue(stringBuilder, "speciality", ht.get("Specialty"));
+        appendKeyValue(stringBuilder, "specialityLabel", PlayerSpeciality.toString(ToInteger(ht.get("Specialty"))));
+        appendKeyValue(stringBuilder, "gentleness", ht.get("Agreeability"));
+        appendKeyValue(stringBuilder, "gentlenessLabel", PlayerAgreeability.toString(ToInteger(ht.get("Agreeability"))));
+        appendKeyValue(stringBuilder, "honesty", ht.get("Honesty"));
+        appendKeyValue(stringBuilder, "honestyLabel", PlayerHonesty.toString(ToInteger(ht.get("Honesty"))));
+        appendKeyValue(stringBuilder, "Aggressiveness", ht.get("Aggressiveness"));
+        appendKeyValue(stringBuilder, "AggressivenessLabel", PlayerAggressiveness.toString(ToInteger(ht.get("Aggressiveness"))));
+
+        appendKeyValue(stringBuilder, "TrainerType", ht.get("TrainerType"));
+        appendKeyValue(stringBuilder, "ContractDate", ht.get("ContractDate"));
+        appendKeyValue(stringBuilder, "Cost", ht.get("Cost"));
+        appendKeyValue(stringBuilder, "TrainerSkillLevel", ht.get("TrainerSkillLevel"));
+        appendKeyValue(stringBuilder, "TrainerStatus", ht.get("TrainerStatus"));
+
+        appendKeyValue(stringBuilder, "LastMatch_Date", ht.get("LastMatch_Date"));
+        appendKeyValue(stringBuilder, "LastMatch_Rating", ht.get("LastMatch_Rating"));
+        appendKeyValue(stringBuilder, "LastMatch_id", ht.get("LastMatch_id"));
+        appendKeyValue(stringBuilder, "LastMatch_PositionCode", ht.get("LastMatch_PositionCode"));
+        appendKeyValue(stringBuilder, "LastMatch_PlayedMinutes", ht.get("LastMatch_PlayedMinutes"));
+        appendKeyValue(stringBuilder, "LastMatch_RatingEndOfGame", ht.get("LastMatch_RatingEndOfGame"));
+
+        String lastMatchType = ht.getOrDefault("LastMatch_Type", "0");
+        appendKeyValue(stringBuilder, "LastMatch_Type", lastMatchType);
+        appendKeyValueIfNotNull(ht, stringBuilder, "PlayerNumber", "");
+
+        appendKeyValue(stringBuilder, "TransferListed", ht.get("TransferListed"));
+        appendKeyValue(stringBuilder, "NationalTeamID", ht.get("NationalTeamID"));
+        appendKeyValue(stringBuilder, "Caps", ht.get("Caps"));
+        appendKeyValue(stringBuilder, "CapsU20", ht.get("CapsU20"));
+        appendKeyValue(stringBuilder, "PlayerCategoryId", ht.get("PlayerCategoryId"));
+        // We transport all data through the hrf file.
+        // We have to replace the new lines
+        appendKeyValue(stringBuilder, "Statement", serializeMultiLine(ht.get("Statement")));
+        appendKeyValue(stringBuilder, "OwnerNotes", serializeMultiLine(ht.get("OwnerNotes")));
+
+        appendKeyValueIfNotNull(ht, stringBuilder, "LineupDisabled", "false");
+    }
+
+    public void createProspectPlayers(List<SafeInsertMap> prospectPlayer) {
+        prospectPlayersStringBuilder = new StringBuilder();
+        for (var ht : prospectPlayer) {
+            addPlayerToStringBuilder(prospectPlayersStringBuilder, "prospectplayer", ht);
         }
     }
 

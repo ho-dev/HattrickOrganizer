@@ -24,14 +24,15 @@ public interface IModule {
     int TSFORECAST = 11;
     int SPECIALEVENTS = 12;
     int TEAM_OF_THE_WEEK = 13;
-    int NTHRF = 14;
-    int EVIL_CARD = 15;
+//    int NTHRF = 14;
+//    int EVIL_CARD = 15;
     int IFA = 16;
-    int FLAGSCOLLECTOR = 17;
+//    int FLAGSCOLLECTOR = 17;
     //public static final int MATCHESANALYZER	= 18;
     //int OPPONENTSPY = 19;
     int YOUTH = 20;
     int HALL_OF_FAME = 21;
+    int NATIONAL_PROSPECT_PLAYERS = 22;
 
     int getModuleId();
 

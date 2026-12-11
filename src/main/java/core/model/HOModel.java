@@ -50,6 +50,7 @@ public class HOModel {
     private Team team;
     private static List<Player> oldPlayers;
     private List<Player> players;
+    private List<Player> nationalProspectPlayers;
     private Verein verein;
     private XtraData xtraData;
     private List<StaffMember> staff;
@@ -175,8 +176,6 @@ public class HOModel {
         return oldPlayers;
     }
 
-    //---------Player--------------------------------------
-
     /**
      * Returns all current players
      * (including the lineup disabled ones)
@@ -186,6 +185,13 @@ public class HOModel {
             players = getPersistenceManager().getSpieler(this.hrf.getHrfId());
         }
         return players;
+    }
+
+    public final List<Player> getNationalProspectPlayers() {
+        if (nationalProspectPlayers == null) {
+            nationalProspectPlayers = getPersistenceManager().loadPlayer(this.hrf.getHrfId(), true);
+        }
+        return nationalProspectPlayers;
     }
 
     /**

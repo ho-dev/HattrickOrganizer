@@ -4,7 +4,6 @@ import core.constants.player.PlayerAbility;
 import core.gui.comp.entry.ColorLabelEntry;
 import core.gui.comp.entry.IHOTableCellEntry;
 import core.gui.comp.table.HOTableModel;
-import core.gui.comp.table.PlayersTable;
 import core.gui.model.UserColumnController;
 import core.model.HOVerwaltung;
 import module.training.PlayerSkillChange;
@@ -88,7 +87,8 @@ public class SkillupTableModel extends HOTableModel {
 	@Override
 	protected void initData() {
         ArrayList<PlayerSkillChange> skillChanges = new ArrayList<>();
-        var selectedPlayer = PlayersTable.Companion.getSelectedPlayer();
+        var hoPlayersTableModel = UserColumnController.instance().getPlayerOverviewModel();
+        var selectedPlayer = hoPlayersTableModel.getSelectedPlayer();
         if (selectedPlayer != null) {
             for (var skillUp : this.trainingModel.getSkillupManager().getTrainedSkillChanges()) {
                 skillChanges.add(new PlayerSkillChange(selectedPlayer, skillUp));

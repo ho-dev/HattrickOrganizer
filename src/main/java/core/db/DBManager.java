@@ -287,7 +287,7 @@ public class DBManager implements PersistenceManager {
 		tables.put(StadionTable.TABLENAME, new StadionTable(connectionManager));
 		tables.put(VereinTable.TABLENAME, new VereinTable(connectionManager));
 		tables.put(LigaTable.TABLENAME, new LigaTable(connectionManager));
-		tables.put(SpielerTable.TABLENAME, new SpielerTable(connectionManager));
+        tables.put(SpielerTable.TABLENAME, new SpielerTable(connectionManager));
 		tables.put(EconomyTable.TABLENAME, new EconomyTable(connectionManager));
 		tables.put(YouthPlayerTable.TABLENAME, new YouthPlayerTable(connectionManager));
 		tables.put(YouthScoutCommentTable.TABLENAME, new YouthScoutCommentTable(connectionManager));
@@ -435,9 +435,12 @@ public class DBManager implements PersistenceManager {
 	 */
 	@Override
 	public List<Player> getSpieler(int hrfId) {
-		return ((SpielerTable) getTable(SpielerTable.TABLENAME))
-				.loadPlayersBefore(hrfId);
-	}
+        return ((SpielerTable) getTable(SpielerTable.TABLENAME)).loadPlayers(hrfId);
+    }
+
+    public List<Player> loadPlayer(int hrfId, boolean isNationalProspect) {
+        return ((SpielerTable) getTable(SpielerTable.TABLENAME)).loadPlayers(hrfId, isNationalProspect);
+    }
 
     /**
      * Returns the player situation before date
@@ -452,7 +455,7 @@ public class DBManager implements PersistenceManager {
 				.loadPlayerBefore(playerId, before);
 	}
 
-	public Player getFirstPlayerDownloadAfter(int playerId, Timestamp before) {
+    public Player getFirstPlayerDownloadAfter(int playerId, Timestamp before) {
 		return ((SpielerTable) getTable(SpielerTable.TABLENAME))
 				.loadPlayerNotBefore(playerId, before);
 	}

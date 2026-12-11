@@ -12,7 +12,7 @@ import org.w3c.dom.NodeList;
 import static core.file.xml.XMLManager.xmlValue;
 import static core.file.xml.XMLPlayersParser.createPlayerDetails;
 
-class NtPlayersParser {
+public class NtPlayersParser {
 
 	/**
 	 * Parse player details and store the IDs and Players in local objects.
@@ -38,7 +38,6 @@ class NtPlayersParser {
         if (doc != null) {
 			try {
 				Element root = doc.getDocumentElement();
-//
 				// players
 				root = (Element) root.getElementsByTagName("Players").item(0);
 				NodeList playersNode = root.getElementsByTagName("Player");
@@ -53,8 +52,11 @@ class NtPlayersParser {
 		return ret;
 	}
 
+    public static List<String> parsePlayerIds(String xml){
+        return parseBasics(XMLManager.parseString(xml));
+    }
+
 	public static List<SafeInsertMap> parsePlayersFromString(String xml) {
-			var ids = parseBasics(XMLManager.parseString(xml));
-			return parsePlayerDetails(ids);
-	}
+        return parsePlayerDetails(parsePlayerIds(xml));
+    }
 }

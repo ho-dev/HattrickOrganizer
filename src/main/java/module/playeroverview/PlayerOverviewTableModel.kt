@@ -3,10 +3,20 @@ package module.playeroverview
 import core.db.DBManager
 import core.gui.comp.table.HOPlayersTableModel
 import core.gui.comp.table.PlayerCheckBoxColumn
+import core.gui.comp.table.PlayerModel
 import core.gui.comp.table.UserColumn
 import core.gui.model.*
+import core.model.HOVerwaltung
 import core.model.player.Player
 import core.util.HODateTime
+
+class NationalProspectPlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: String) :
+    PlayerOverviewTableModel(id, name) {
+
+    init {
+        this.protectedPlayerModel = PlayerModel({ HOVerwaltung.instance().model.nationalProspectPlayers })
+    }
+}
 
 /**
  * Model used to display players in the Squad table.
@@ -14,7 +24,7 @@ import core.util.HODateTime
  * @author Thorsten Dietz
  * @since 1.36
  */
-class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: String) : HOPlayersTableModel(id, name) {
+open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: String) : HOPlayersTableModel(id, name) {
 
     /**
      * constructor
@@ -86,14 +96,8 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
         assert(this.columns.size == columns.size)
     }
 
-    val selectedPlayer: Player?
-        get() {
-            val rowIndex = table!!.selectedRow
-            if (rowIndex >= 0 && rowIndex < this.rowCount) {
-                return players[table!!.convertRowIndexToModel(rowIndex)]
-            }
-            return null
-        }
+    var comparisonPlayerSelectionPanel: ComparisonPlayerSelectionPanel? = null
+
 
     /**
      * Resets the data.
@@ -107,9 +111,9 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
      */
     private fun getPreviousPlayerDevelopmentStage(currentDevelopmentStage: Player): Player? {
         val id = currentDevelopmentStage.playerId
-        if (id >= 0) {
+        if (id >= 0 && comparisonPlayerSelectionPanel != null) {
             // not a temporary player
-            val selectedPlayerDevelopmentStage = SpielerTrainingsVergleichsPanel.getSelectedPlayerDevelopmentStage()
+            val selectedPlayerDevelopmentStage = comparisonPlayerSelectionPanel!!.getSelectedPlayerDevelopmentStage()
             var i = 0
             while ((selectedPlayerDevelopmentStage != null) && (i < selectedPlayerDevelopmentStage.size)) {
                 val selectedDevelopmentStage = selectedPlayerDevelopmentStage[i]
@@ -119,8 +123,8 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
                 }
                 i++
             }
-            if (SpielerTrainingsVergleichsPanel.isDevelopmentStageSelected()) {
-                val hrf = SpielerTrainingsVergleichsPanel.getSelectedHrfId()
+            if (comparisonPlayerSelectionPanel!!.isDevelopmentStageSelected()) {
+                val hrf = comparisonPlayerSelectionPanel!!.getSelectedHrfId()
                 return getFirstPlayerDevelopmentStageAfterSelected(currentDevelopmentStage, hrf)
             }
         }
@@ -146,6 +150,7 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
      */
     override fun initData() {
         val tmpDisplayedColumns = getDisplayedColumns()
+        val players = this.getPlayerModel().players
         m_clData = Array(players.size) { arrayOfNulls(tmpDisplayedColumns.size) }
 
         for (i in players.indices) {
@@ -161,5 +166,9 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
             }
         }
         fireTableDataChanged()
+    }
+
+    open fun loadPlayers(hrfId: Int): MutableList<Player> {
+        return DBManager.instance().getSpieler(hrfId)
     }
 }
