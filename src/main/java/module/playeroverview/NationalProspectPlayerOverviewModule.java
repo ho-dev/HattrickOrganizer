@@ -1,7 +1,6 @@
 package module.playeroverview;
 
 import core.gui.model.UserColumnController;
-import core.model.TranslationFacility;
 import core.module.DefaultModule;
 
 import javax.swing.*;

@@ -6,12 +6,15 @@ import core.model.player.Player
 import java.beans.PropertyChangeListener
 
 abstract class HOPlayersTableModel(id: ColumnModelId, name: String) : HOTableModel(id, name) {
+    companion object {
+        val standardPlayerModel: PlayerModel = PlayerModel({ HOVerwaltung.instance().getModel().currentPlayers })
+    }
 
     protected var protectedPlayerModel: PlayerModel? = null
 
     fun getPlayerModel(): PlayerModel {
         if (protectedPlayerModel == null) {
-            protectedPlayerModel = PlayerModel({ HOVerwaltung.instance().getModel().currentPlayers })
+            protectedPlayerModel = standardPlayerModel
         }
         return protectedPlayerModel!!
     }

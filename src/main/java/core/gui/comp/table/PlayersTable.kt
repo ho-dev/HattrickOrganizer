@@ -3,7 +3,6 @@ package core.gui.comp.table
 import core.model.player.Player
 import java.beans.PropertyChangeEvent
 import java.beans.PropertyChangeListener
-import java.beans.PropertyChangeSupport
 import javax.swing.event.ListSelectionEvent
 
 class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fixedColumnsCount: Int = 1) :
