@@ -4,7 +4,7 @@ import core.model.player.Player
 import java.beans.PropertyChangeListener
 import java.beans.PropertyChangeSupport
 
-class PlayerModel(val operation: ()->List<Player>) {
+open class PlayerModel(val operation: ()->List<Player>) {
     private val propertyChangeSupport : PropertyChangeSupport = PropertyChangeSupport(this)
 
     fun addPropertyChangeListener(listener: PropertyChangeListener?) {
