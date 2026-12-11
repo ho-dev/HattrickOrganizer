@@ -20,8 +20,8 @@ public final class NationalProspectPlayerOverviewModule extends DefaultModule {
 	}
 
 	@Override
-	public String getDescription() {
-		return TranslationFacility.tr("NationalProspectPlayerOverview");
+	public String getTranslationKey() {
+		return "NationalProspectPlayerOverview";
 	}
 
 	@Override

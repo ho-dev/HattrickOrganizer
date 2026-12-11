@@ -3,6 +3,7 @@ package module.halloffame;
 import core.gui.comp.entry.ColorLabelEntry;
 import core.gui.comp.entry.IHOTableCellEntry;
 import core.gui.comp.table.HOPlayersTableModel;
+import core.gui.comp.table.PlayerModel;
 import core.gui.model.UserColumnController;
 import core.gui.theme.ImageUtilities;
 import core.model.HOVerwaltung;
@@ -17,6 +18,8 @@ import java.util.Optional;
 public class HallOfFameTableModel extends HOPlayersTableModel {
     public HallOfFameTableModel(UserColumnController.ColumnModelId columnModelId) {
         super(columnModelId, "ls.hof");
+        var playerModel = new PlayerModel(() -> HOVerwaltung.instance().getModel().getNationalProspectPlayers());
+        setProtectedPlayerModel(playerModel);
 
         var newColumns = new ArrayList<>(List.of(
             new HallOfFameColumn("ls.player.name") {
@@ -124,15 +127,15 @@ public class HallOfFameTableModel extends HOPlayersTableModel {
 
     @Override
     protected void initData() {
-        var players = HOVerwaltung.instance().getModel().getHallOfFamePlayers();
-        this.setPlayers(players);
+        var players = this.getPlayers();
         m_clData = new Object[players.size()][getDisplayedColumns().length];
         int rownum = 0;
         for (var player : players) {
+            var hofPlayer = (HallOfFamePlayer) player;
             int column = 0;
             for ( var col : getDisplayedColumns()){
                 if ( col instanceof  HallOfFameColumn hallOfFameColumn) {
-                    m_clData[rownum][column] = hallOfFameColumn.getTableEntry(player);
+                    m_clData[rownum][column] = hallOfFameColumn.getTableEntry(hofPlayer);
                 }
                 column++;
             }

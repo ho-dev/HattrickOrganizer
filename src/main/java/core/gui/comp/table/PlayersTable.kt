@@ -42,7 +42,7 @@ class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fi
 
     private fun getPlayers() : List<Player>{
         val hoPlayersTableModel = this.model as HOPlayersTableModel
-        return hoPlayersTableModel.players
+        return hoPlayersTableModel.getPlayers()
     }
 
     init {
@@ -54,7 +54,7 @@ class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fi
                     val modelIndex = this.convertRowIndexToModel(selectedRow)
                     val players = getPlayers()
                     if (modelIndex >= 0 && modelIndex < players.size) {
-                        hoPlayersTableModel.selectedPlayer = players.get(modelIndex)
+                        hoPlayersTableModel.setSelectedPlayer(players.get(modelIndex))
                     }
                 }
 //                else if (hoPlayersTableModel.getSelectedPlayer() != null) {
@@ -95,7 +95,7 @@ class PlayersTable @JvmOverloads constructor(tableModel: HOPlayersTableModel, fi
 
     fun refresh() {
         val tableModel = this.getModel() as HOPlayersTableModel
-        val selected = tableModel.selectedPlayer
+        val selected = tableModel.getSelectedPlayer()
         tableModel.refresh()
         this.selectPlayer(selected, false)
     }

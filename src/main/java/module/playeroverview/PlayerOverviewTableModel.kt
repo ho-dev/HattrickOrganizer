@@ -14,7 +14,7 @@ class NationalProspectPlayerOverviewTableModel(id: UserColumnController.ColumnMo
     PlayerOverviewTableModel(id, name) {
 
     init {
-        this.playerModel = PlayerModel({ HOVerwaltung.instance().model.nationalProspectPlayers })
+        this.protectedPlayerModel = PlayerModel({ HOVerwaltung.instance().model.nationalProspectPlayers })
     }
 }
 
@@ -150,6 +150,7 @@ open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name
      */
     override fun initData() {
         val tmpDisplayedColumns = getDisplayedColumns()
+        val players = this.getPlayerModel().players
         m_clData = Array(players.size) { arrayOfNulls(tmpDisplayedColumns.size) }
 
         for (i in players.indices) {

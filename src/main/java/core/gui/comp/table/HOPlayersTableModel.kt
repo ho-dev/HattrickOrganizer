@@ -4,22 +4,47 @@ import core.gui.model.UserColumnController.ColumnModelId
 import core.model.HOVerwaltung
 import core.model.player.Player
 import java.beans.PropertyChangeListener
-import java.beans.PropertyChangeSupport
 
 abstract class HOPlayersTableModel(id: ColumnModelId, name: String) : HOTableModel(id, name) {
 
-    var playerModel : PlayerModel? = null
-        get() {
-            if (field == null) {
-                field = PlayerModel({ HOVerwaltung.instance().getModel().currentPlayers })
-            }
-            return field
-        }
+    protected var protectedPlayerModel: PlayerModel? = null
 
+    fun getPlayerModel(): PlayerModel {
+        if (protectedPlayerModel == null) {
+            protectedPlayerModel = PlayerModel({ HOVerwaltung.instance().getModel().currentPlayers })
+        }
+        return protectedPlayerModel!!
+    }
+
+    fun getPlayers(): List<Player> {
+        return getPlayerModel().players
+    }
+
+    fun getSelectedPlayer(): Player? {
+        return getPlayerModel().selectedPlayer
+    }
+
+    fun setSelectedPlayer(player: Player) {
+        getPlayerModel().selectedPlayer = player
+    }
 
     fun refresh() {
-        playerModel?.refreshPlayers()
+        protectedPlayerModel?.refreshPlayers()
         initData()
     }
 
+    fun addPropertyChangeListener(listener: PropertyChangeListener?) {
+        getPlayerModel().addPropertyChangeListener(listener)
+    }
+
+    open fun getModelIndex(player: Player?): Int {
+        return getPlayerModel().getModelIndex(player)
+    }
+
+    open fun getPlayer(i: Int): Player? {
+        if (i >= 0 && i < getPlayerModel().players.size) {
+            return getPlayerModel().players[i]
+        }
+        return null
+    }
 }
