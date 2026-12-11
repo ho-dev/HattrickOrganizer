@@ -534,18 +534,6 @@ public class HRFStringBuilder {
 
         String lastMatchType = ht.getOrDefault("LastMatch_Type", "0");
         appendKeyValue(stringBuilder, "LastMatch_Type", lastMatchType);
-
-//        var rating = 0;
-//        if (matchLineupTeam != null){
-//            var playerId = ToInteger(ht.get("PlayerID"));
-//            if ( playerId != null){
-//                var player = matchLineupTeam.getPlayerByID(playerId);
-//                if ( player != null){
-//                    rating = (int)(player.getRating() * 2);
-//                }
-//            }
-//        }
-//        appendKeyValue(playersStringBuilder, "rating", String.valueOf(rating));
         appendKeyValueIfNotNull(ht, stringBuilder, "PlayerNumber", "");
 
         appendKeyValue(stringBuilder, "TransferListed", ht.get("TransferListed"));

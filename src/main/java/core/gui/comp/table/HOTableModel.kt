@@ -369,8 +369,6 @@ abstract class HOTableModel protected constructor(
             }
             if (changed) {
                 DBManager.instance().saveHOColumnModel(this)
-//                break // do not override with next table's setting
-//                // if more than one table changes setting the first one is the winner
             }
         }
     }

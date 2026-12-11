@@ -155,26 +155,25 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	 * Initialize the players tables
 	 */
 	private Component createPlayerOverviewTable() {
-		JPanel overviewPanel = new JPanel();
-		overviewPanel.setLayout(new BorderLayout());
+        JPanel overviewPanel = new JPanel();
+        overviewPanel.setLayout(new BorderLayout());
 
-		// table with the player's details
-//		playerOverviewTableModel = UserColumnController.instance().getPlayerOverviewModel();
-		playerOverviewTable = new PlayersTable(playerOverviewTableModel, 1);
-		overviewPanel.add(playerOverviewTable.getContainerComponent(), BorderLayout.CENTER);
-		TeamSummaryModel teamSummaryModel = new TeamSummaryModel();
+        // table with the player's details
+        playerOverviewTable = new PlayersTable(playerOverviewTableModel, 1);
+        overviewPanel.add(playerOverviewTable.getContainerComponent(), BorderLayout.CENTER);
+        TeamSummaryModel teamSummaryModel = new TeamSummaryModel();
         teamSummaryModel.setPlayers(playerOverviewTableModel.getPlayers());
-		teamSummaryPanel = new TeamSummaryPanel(teamSummaryModel);
-		var scrollPane = new JScrollPane(teamSummaryPanel,
-				JScrollPane.VERTICAL_SCROLLBAR_NEVER,
-				JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-		scrollPane.setPreferredSize(new Dimension((int) teamSummaryPanel.getPreferredSize().getWidth(),
-				(int) teamSummaryPanel.getPreferredSize().getHeight() + 22));
-		overviewPanel.add(scrollPane, BorderLayout.SOUTH);
+        teamSummaryPanel = new TeamSummaryPanel(teamSummaryModel);
+        var scrollPane = new JScrollPane(teamSummaryPanel,
+            JScrollPane.VERTICAL_SCROLLBAR_NEVER,
+            JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setPreferredSize(new Dimension((int) teamSummaryPanel.getPreferredSize().getWidth(),
+            (int) teamSummaryPanel.getPreferredSize().getHeight() + 22));
+        overviewPanel.add(scrollPane, BorderLayout.SOUTH);
 
-		playerOverviewTableModel.initData();
-		return overviewPanel;
-	}
+        playerOverviewTableModel.initData();
+        return overviewPanel;
+    }
 
     public void storeUserSettings() {
 		var playerOverviewTableModel = (PlayerOverviewTableModel) playerOverviewTable.getModel();

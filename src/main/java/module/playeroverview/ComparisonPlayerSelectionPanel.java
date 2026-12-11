@@ -111,7 +111,6 @@ public class ComparisonPlayerSelectionPanel extends ImagePanel
 		// Markierung vorhanden
 		if (m_jlHRFs.getSelectedValue() != null) {
             hrfId = m_jlHRFs.getSelectedValue().getId();
-//			vergleichsPlayer = DBManager.instance().getSpieler(hrfId);
             var model = playerOverviewPanel.getTableModel();
             vergleichsPlayer = model.loadPlayers(hrfId);
 			vergleichsMarkierung = true;

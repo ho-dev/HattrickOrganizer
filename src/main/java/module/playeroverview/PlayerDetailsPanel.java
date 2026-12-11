@@ -100,7 +100,6 @@ public final class PlayerDetailsPanel extends ImagePanel implements Refreshable,
     private final JButton m_jbOffsets = new JButton(getSvgIcon(HOIconName.OFFSET));
     private Player m_clPlayer;
     private Player m_clComparisonPlayer;
-//    private final ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel;
     private final PlayerOverviewPanel playerOverviewPanel;
 
     /**
@@ -380,9 +379,9 @@ public final class PlayerDetailsPanel extends ImagePanel implements Refreshable,
         var comparisonPlayerSelectionPanel = this.playerOverviewPanel.getComparisonPlayerSelectionPanel();
         for (int i = 0;
              (comparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage() != null)
-                     && (i < comparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage().size()); i++) {
+                 && (i < comparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage().size()); i++) {
             Player comparisonPlayer = comparisonPlayerSelectionPanel
-                    .getSelectedPlayerDevelopmentStage().get(i);
+                .getSelectedPlayerDevelopmentStage().get(i);
             if (comparisonPlayer.getPlayerId() == id) {
                 m_clComparisonPlayer = comparisonPlayer;
                 return;
