@@ -97,6 +97,7 @@
   Instead, nothing is shown now if no number assigned. (#2420)
 * Fix out of bound exception on download when youth player were removed during the week (#2442)
 * Fix player selection in youth player overview (#2452)
+* Fix download of overall skill level (chpp file changed) (#2624)
 
 ### Special Events
 
