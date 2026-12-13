@@ -1021,8 +1021,9 @@ public class YouthPlayer extends AbstractTable.Storable {
                 scoutComment.variation = getInteger(properties, prefix + "variation");
                 if (scoutComment.type == CommentType.AVERAGE_SKILL_LEVEL) {
                     // Average comment stores skill level in skillType
+                    // Since december 2026 this is no longer true, now the level is stored in skilllevel
                     scoutComment.skillType = ScoutCommentSkillTypeID.AVERAGE;
-                    scoutComment.skillLevel = getInteger(properties, prefix + "skilltype");
+                    scoutComment.skillLevel = getInteger(properties, prefix + "skilllevel");
                 } else {
                     scoutComment.skillType = ScoutCommentSkillTypeID.valueOf(getInteger(properties, prefix + "skilltype"));
                     scoutComment.skillLevel = getInteger(properties, prefix + "skilllevel");

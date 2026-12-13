@@ -49,7 +49,7 @@ class YouthPlayerTests {
 
             properties.setProperty("scoutcomment0text", "")
             properties.setProperty("scoutcomment0type", "6")        // overallskill type
-            properties.setProperty("scoutcomment0skilltype", "7")   // solid value (never seen that in real hattrick;-)
+            properties.setProperty("scoutcomment0skilllevel", "7")   // solid value (never seen that in real hattrick;-)
             properties.setProperty("playmakerskillmax", "8")
 
             youthPlayer = YouthPlayer(properties)
