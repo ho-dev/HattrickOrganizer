@@ -521,7 +521,7 @@ public final class UserColumnFactory {
      * @return PlayerColumn[]
      */
     public static PlayerColumn[] createPlayerAdditionalArray() {
-        final PlayerColumn[] playerAdditionalArray = new PlayerColumn[34];
+        final PlayerColumn[] playerAdditionalArray = new PlayerColumn[35];
 
         playerAdditionalArray[0] = new PlayerColumn(10, "ls.player.shirtnumber.short", "ls.player.shirtnumber", 25) {
             @Override
@@ -1033,6 +1033,13 @@ public final class UserColumnFactory {
             @Override
             public IHOTableCellEntry getTableEntry(Player player, Player playerCompare) {
                 return new ColorLabelEntry(player.getWhenSlightlyInjured(), ColorLabelEntry.FG_STANDARD, ColorLabelEntry.BG_STANDARD, SwingConstants.LEFT);
+            }
+        };
+
+        playerAdditionalArray[34] = new PlayerColumn(908, "Verein", 20) {
+            @Override
+            public IHOTableCellEntry getTableEntry(Player player, Player playerCompare) {
+                return new ColorLabelEntry(player.getTeamName(), ColorLabelEntry.FG_STANDARD, ColorLabelEntry.BG_STANDARD, SwingConstants.LEFT);
             }
         };
         return playerAdditionalArray;

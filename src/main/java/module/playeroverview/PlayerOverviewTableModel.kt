@@ -37,7 +37,7 @@ open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name
         val skills: Array<out PlayerSkillColumn>? = UserColumnFactory.createPlayerSkillArray() // 12
         val positions: Array<out PlayerPositionColumn>? = UserColumnFactory.createPlayerPositionArray() // 19
         val goals: Array<out PlayerColumn>? = UserColumnFactory.createGoalsColumnsArray() // 7
-        val additionalArray: Array<out PlayerColumn>? = UserColumnFactory.createPlayerAdditionalArray() // 32
+        val additionalArray: Array<out PlayerColumn>? = UserColumnFactory.createPlayerAdditionalArray() // 35
         val size = basic!!.size + skills!!.size + positions!!.size + goals!!.size + additionalArray!!.size + 1
         val columns: Array<UserColumn?> = arrayOfNulls(size) // 72
 
@@ -91,6 +91,7 @@ open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name
         columns[index++] = goals[6]
         columns[index++] = additionalArray[32]
         columns[index++] = additionalArray[33]
+        columns[index++] = additionalArray[34] // Team
 
         this.columns = columns.filterNotNull().toTypedArray()
         assert(this.columns.size == columns.size)
