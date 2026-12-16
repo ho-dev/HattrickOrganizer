@@ -438,7 +438,7 @@ public class DBManager implements PersistenceManager {
         return ((SpielerTable) getTable(SpielerTable.TABLENAME)).loadPlayers(hrfId);
     }
 
-    public List<Player> loadPlayer(int hrfId, boolean isNationalProspect) {
+    public List<Player> loadPlayers(int hrfId, boolean isNationalProspect) {
         return ((SpielerTable) getTable(SpielerTable.TABLENAME)).loadPlayers(hrfId, isNationalProspect);
     }
 

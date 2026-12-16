@@ -182,5 +182,5 @@ public interface PersistenceManager {
 
     void deleteHOTabInfo(List<HOTabInfo> list);
 
-    List<Player> loadPlayer(int hrfId, boolean isNationalProspect);
+    List<Player> loadPlayers(int hrfId, boolean isNationalProspect);
 }

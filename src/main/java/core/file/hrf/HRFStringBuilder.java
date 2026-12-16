@@ -549,9 +549,9 @@ public class HRFStringBuilder {
         appendKeyValueIfNotNull(ht, stringBuilder, "LineupDisabled", "false");
     }
 
-    public void createProspectPlayers(List<SafeInsertMap> prospectPlayer) {
+    public void createProspectPlayers(List<SafeInsertMap> prospectPlayers) {
         prospectPlayersStringBuilder = new StringBuilder();
-        for (var ht : prospectPlayer) {
+        for (var ht : prospectPlayers) {
             addPlayerToStringBuilder(prospectPlayersStringBuilder, "prospectplayer", ht);
         }
     }

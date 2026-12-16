@@ -306,7 +306,7 @@ class TestPersistenceManager : PersistenceManager {
     override fun deleteHOTabInfo(list: List<HOTabInfo?>?) {
     }
 
-    override fun loadPlayer(
+    override fun loadPlayers(
         hrfId: Int,
         isNationalProspect: Boolean
     ): List<Player?>? {

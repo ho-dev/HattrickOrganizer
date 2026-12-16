@@ -3,20 +3,10 @@ package module.playeroverview
 import core.db.DBManager
 import core.gui.comp.table.HOPlayersTableModel
 import core.gui.comp.table.PlayerCheckBoxColumn
-import core.gui.comp.table.PlayerModel
 import core.gui.comp.table.UserColumn
 import core.gui.model.*
-import core.model.HOVerwaltung
 import core.model.player.Player
 import core.util.HODateTime
-
-class NationalProspectPlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: String) :
-    PlayerOverviewTableModel(id, name) {
-
-    init {
-        this.protectedPlayerModel = PlayerModel({ HOVerwaltung.instance().model.nationalProspectPlayers })
-    }
-}
 
 /**
  * Model used to display players in the Squad table.

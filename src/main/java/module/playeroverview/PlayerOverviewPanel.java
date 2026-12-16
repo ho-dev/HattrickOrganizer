@@ -186,7 +186,7 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	}
 
     public Player getSelectedPlayer() {
-        if (this.playerOverviewTableModel != null){
+        if (this.playerOverviewTableModel != null) {
             return this.playerOverviewTableModel.getSelectedPlayer();
         }
         return null;

@@ -189,7 +189,7 @@ public class HOModel {
 
     public final List<Player> getNationalProspectPlayers() {
         if (nationalProspectPlayers == null) {
-            nationalProspectPlayers = getPersistenceManager().loadPlayer(this.hrf.getHrfId(), true);
+            nationalProspectPlayers = getPersistenceManager().loadPlayers(this.hrf.getHrfId(), true);
         }
         return nationalProspectPlayers;
     }
