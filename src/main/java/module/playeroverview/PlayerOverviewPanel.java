@@ -23,7 +23,6 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	private PlayerDetailsPanel playerDetailsPanel;
 	private SpielerTrainingsSimulatorPanel spielerTrainingsSimulatorPanel;
 	private PlayersTable playerOverviewTable;
-	private TeamSummaryPanel teamSummaryPanel;
     private ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel;
     private final PlayerOverviewTableModel playerOverviewTableModel;
 
@@ -168,7 +167,7 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 
     private Component createTeamSummaryPanel(PlayerOverviewTableModel playerOverviewTableModel, ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel) {
         TeamSummaryModel teamSummaryModel = new TeamSummaryModel();
-        teamSummaryPanel = new TeamSummaryPanel(teamSummaryModel, playerOverviewTableModel, comparisonPlayerSelectionPanel);
+        TeamSummaryPanel teamSummaryPanel = new TeamSummaryPanel(teamSummaryModel, playerOverviewTableModel, comparisonPlayerSelectionPanel);
         comparisonPlayerSelectionPanel.addChangeListener(teamSummaryPanel);
         var scrollPane = new JScrollPane(teamSummaryPanel,
             JScrollPane.VERTICAL_SCROLLBAR_NEVER,
