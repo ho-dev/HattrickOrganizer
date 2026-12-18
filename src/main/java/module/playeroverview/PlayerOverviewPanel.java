@@ -32,13 +32,16 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	 */
 	public PlayerOverviewPanel(PlayerOverviewTableModel playerOverviewTableModel) {
         this.playerOverviewTableModel = playerOverviewTableModel;
+
 		initComponents();
 		RefreshManager.instance().registerRefreshable(this);
 		this.playerOverviewTable.addListSelectionListener(e -> selectPlayer());
+
+        playerOverviewTableModel.initData();
         if (this.playerOverviewTable.getRowCount() > 0) {
             this.playerOverviewTable.setRowSelectionInterval(0, 0);
         }
-	}
+    }
 
 	/**
 	 * Selects the player
@@ -92,11 +95,13 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 	// ----------init-----------------------------------------------
 	private void initComponents() {
 		setLayout(new BorderLayout());
-        Component table = createPlayerOverviewTable();
+
+        var panel = createComparisonPlayerSelectionPanel();
+        var scrollPane = createTeamSummaryPanel(playerOverviewTableModel, comparisonPlayerSelectionPanel);
+        Component table = createPlayerOverviewTable(scrollPane);
 		horizontalRightSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, false);
-        horizontalRightSplitPane.setRightComponent(createComparisonPlayerSelectionPanel());
+        horizontalRightSplitPane.setRightComponent(panel);
 		horizontalRightSplitPane.setLeftComponent(createPlayerDetailsPanel());
-        teamSummaryPanel.setComparisonPlayerSelectionPanel(comparisonPlayerSelectionPanel);
 
 		verticalSplitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT, false);
 		verticalSplitPane.setLeftComponent(table);
@@ -142,37 +147,35 @@ public class PlayerOverviewPanel extends ImagePanel implements Refreshable {
 		panel.add(comparisonPlayerSelectionPanel, BorderLayout.CENTER);
 		panel.add(new JScrollPane(new RemoveGruppenPanel()), BorderLayout.NORTH);
 
-		if (teamSummaryPanel != null) {
-			comparisonPlayerSelectionPanel.addChangeListener(teamSummaryPanel);
-		}
-
-        var tableModel = getTableModel();
-        tableModel.setComparisonPlayerSelectionPanel(comparisonPlayerSelectionPanel);
+        this.playerOverviewTableModel.setComparisonPlayerSelectionPanel(comparisonPlayerSelectionPanel);
 		return panel;
 	}
 
 	/*
 	 * Initialize the players tables
 	 */
-	private Component createPlayerOverviewTable() {
+	private Component createPlayerOverviewTable(Component scrollPane) {
         JPanel overviewPanel = new JPanel();
         overviewPanel.setLayout(new BorderLayout());
 
         // table with the player's details
         playerOverviewTable = new PlayersTable(playerOverviewTableModel, 1);
         overviewPanel.add(playerOverviewTable.getContainerComponent(), BorderLayout.CENTER);
+        overviewPanel.add(scrollPane, BorderLayout.SOUTH);
+
+        return overviewPanel;
+    }
+
+    private Component createTeamSummaryPanel(PlayerOverviewTableModel playerOverviewTableModel, ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel) {
         TeamSummaryModel teamSummaryModel = new TeamSummaryModel();
-        teamSummaryModel.setPlayers(playerOverviewTableModel.getPlayers());
-        teamSummaryPanel = new TeamSummaryPanel(teamSummaryModel);
+        teamSummaryPanel = new TeamSummaryPanel(teamSummaryModel, playerOverviewTableModel, comparisonPlayerSelectionPanel);
+        comparisonPlayerSelectionPanel.addChangeListener(teamSummaryPanel);
         var scrollPane = new JScrollPane(teamSummaryPanel,
             JScrollPane.VERTICAL_SCROLLBAR_NEVER,
             JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setPreferredSize(new Dimension((int) teamSummaryPanel.getPreferredSize().getWidth(),
             (int) teamSummaryPanel.getPreferredSize().getHeight() + 22));
-        overviewPanel.add(scrollPane, BorderLayout.SOUTH);
-
-        playerOverviewTableModel.initData();
-        return overviewPanel;
+        return scrollPane;
     }
 
     public void storeUserSettings() {

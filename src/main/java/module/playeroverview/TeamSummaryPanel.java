@@ -6,7 +6,6 @@ import core.gui.comp.panel.DoubleLabelPanel;
 import core.gui.comp.panel.ImagePanel;
 import core.gui.theme.HOColorName;
 import core.gui.theme.ThemeManager;
-import core.model.HOVerwaltung;
 import core.model.TranslationFacility;
 import core.model.UserParameter;
 import core.util.Helper;
@@ -27,13 +26,17 @@ public class TeamSummaryPanel extends ImagePanel implements ChangeListener, Refr
     private final DoubleLabelPanel averageTsiLabel = new DoubleLabelPanel();
     private final DoubleLabelPanel averageStaminaLabel = new DoubleLabelPanel();
     private final DoubleLabelPanel averageFormLabel = new DoubleLabelPanel();
-    private TeamSummaryModel model;
-    private ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel;
+    private final TeamSummaryModel model;
+    private final ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel;
+    private final PlayerOverviewTableModel playerOverviewTableModel;
 
-    public TeamSummaryPanel(TeamSummaryModel model) {
+    public TeamSummaryPanel(TeamSummaryModel model, PlayerOverviewTableModel playerOverviewTableModel, ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel) {
+        this.model = model;
+        this.playerOverviewTableModel = playerOverviewTableModel;
+        this.comparisonPlayerSelectionPanel = comparisonPlayerSelectionPanel;
         initComponents();
         RefreshManager.instance().registerRefreshable(this);
-        setModel(model);
+        reInit();
     }
 
     private void initComponents() {
@@ -88,15 +91,10 @@ public class TeamSummaryPanel extends ImagePanel implements ChangeListener, Refr
         }
     }
 
-    public void setModel(TeamSummaryModel model) {
-        this.model = model;
-        reInit();
-    }
-
     @Override
     public void reInit() {
         model.setComparisonPlayers(model.getPlayers());
-        model.setPlayers(HOVerwaltung.instance().getModel().getCurrentPlayers());
+        model.setPlayers(playerOverviewTableModel.getPlayers());
         display();
     }
 
@@ -163,9 +161,5 @@ public class TeamSummaryPanel extends ImagePanel implements ChangeListener, Refr
 
     @Override
     public void refresh() {
-    }
-
-    public void setComparisonPlayerSelectionPanel(ComparisonPlayerSelectionPanel comparisonPlayerSelectionPanel) {
-        this.comparisonPlayerSelectionPanel = comparisonPlayerSelectionPanel;
     }
 }
