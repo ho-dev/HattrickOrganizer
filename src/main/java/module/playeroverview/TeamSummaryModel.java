@@ -19,7 +19,7 @@ public class TeamSummaryModel {
     static class TeamStatistics {
         int numPlayers;
         double averageAge;
-        AmountOfMoney averageSalary;
+        AmountOfMoney averageSalary = new AmountOfMoney(0);
         long totalTsi;
         double averageTsi;
         double averageStamina;

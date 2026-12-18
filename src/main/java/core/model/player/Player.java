@@ -32,6 +32,8 @@ import static java.lang.Math.*;
 
 public class Player extends AbstractTable.Storable {
 
+    private Integer teamId = null;
+    private String teamName = "";
     private byte calculatedBestPosition = IMatchRoleID.UNKNOWN;
 
     private static final PlayerSkill[] trainingSkills = {STAMINA, KEEPER, SETPIECES, DEFENDING, SCORING, WINGER, PASSING, PLAYMAKING};
@@ -58,6 +60,7 @@ public class Player extends AbstractTable.Storable {
      * Trainer contract date
      */
     private String contractDate;
+    private boolean isNationalProspectPlayer = false;
 
     public String getContractDate() {
         return contractDate;
@@ -375,6 +378,8 @@ public class Player extends AbstractTable.Storable {
         firstName = properties.getProperty("firstname", "");
         nickName = properties.getProperty("nickname", "");
         lastName = properties.getProperty("lastname", "");
+        teamId = properties.getInteger("teamid");
+        teamName = properties.getProperty("teamname", "");
         arrivalDate = HODateTime.fromHT(properties.getProperty("arrivaldate"));
         age = properties.getInt("ald", 0);
         ageDays = properties.getInt("agedays", 0);
@@ -910,6 +915,24 @@ public class Player extends AbstractTable.Storable {
         return getInjury().getWhenSlightlyInjured();
     }
 
+    public Integer getTeamId() {
+        return teamId;
+    }
+
+    public void setTeamId(Integer v) {
+        teamId = v;
+    }
+
+    public boolean isNationalProspectPlayer() {
+        return isNationalProspectPlayer;
+    }
+
+    public void setNationalProspectPlayer(Boolean v) {
+        if (v != null) {
+            isNationalProspectPlayer = v;
+        }
+    }
+
     static class PlayerPositionRating {
 
         public PlayerPositionRating(Integer p, Byte behaviour, double rating) {
@@ -1089,6 +1112,8 @@ public class Player extends AbstractTable.Storable {
         return lastName;
     }
 
+    public void setTeamName(String name) {this.teamName = name;}
+    public String getTeamName() {return teamName;}
 
     /**
      * Getter for shortName

@@ -10,7 +10,6 @@ import core.gui.comp.entry.ColorLabelEntry;
 import core.gui.comp.entry.DoubleLabelEntries;
 import core.gui.comp.panel.ImagePanel;
 import core.gui.comp.renderer.SmilieListCellRenderer;
-import core.gui.comp.table.PlayersTable;
 import core.gui.theme.*;
 import core.model.FactorObject;
 import core.model.FormulaFactors;
@@ -101,11 +100,13 @@ public final class PlayerDetailsPanel extends ImagePanel implements Refreshable,
     private final JButton m_jbOffsets = new JButton(getSvgIcon(HOIconName.OFFSET));
     private Player m_clPlayer;
     private Player m_clComparisonPlayer;
+    private final PlayerOverviewPanel playerOverviewPanel;
 
     /**
      * Constructor
      */
-    PlayerDetailsPanel() {
+    PlayerDetailsPanel(PlayerOverviewPanel playerOverviewPanel) {
+        this.playerOverviewPanel = playerOverviewPanel;
         initComponents();
         RefreshManager.instance().registerRefreshable(this);
     }
@@ -116,7 +117,7 @@ public final class PlayerDetailsPanel extends ImagePanel implements Refreshable,
     public void setPlayer(Player player) {
         if (player == null) {
             if (HOMainFrame.isHOMainFrame_initialized()) {
-                player = PlayersTable.Companion.getSelectedPlayer();
+                player = playerOverviewPanel.getSelectedPlayer();
             }
         }
         m_clPlayer = player;
@@ -375,17 +376,18 @@ public final class PlayerDetailsPanel extends ImagePanel implements Refreshable,
 
     private void findComparisonPlayer() {
         final int id = m_clPlayer.getPlayerId();
+        var comparisonPlayerSelectionPanel = this.playerOverviewPanel.getComparisonPlayerSelectionPanel();
         for (int i = 0;
-             (SpielerTrainingsVergleichsPanel.getSelectedPlayerDevelopmentStage() != null)
-                     && (i < SpielerTrainingsVergleichsPanel.getSelectedPlayerDevelopmentStage().size()); i++) {
-            Player comparisonPlayer = SpielerTrainingsVergleichsPanel
-                    .getSelectedPlayerDevelopmentStage().get(i);
+             (comparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage() != null)
+                 && (i < comparisonPlayerSelectionPanel.getSelectedPlayerDevelopmentStage().size()); i++) {
+            Player comparisonPlayer = comparisonPlayerSelectionPanel
+                .getSelectedPlayerDevelopmentStage().get(i);
             if (comparisonPlayer.getPlayerId() == id) {
                 m_clComparisonPlayer = comparisonPlayer;
                 return;
             }
         }
-        if (SpielerTrainingsVergleichsPanel.isDevelopmentStageSelected()) {
+        if (comparisonPlayerSelectionPanel.isDevelopmentStageSelected()) {
             m_clComparisonPlayer = getComparisonPlayerFirstHRF(m_clPlayer);
             return;
         }
