@@ -1,5 +1,6 @@
 ## Highlights
 
+* New national prospect player module
 * The order of the module tabs can be customized by drag and drop
 
 
@@ -14,6 +15,9 @@
 
 ### Download
 * Store gender and league system of teams, players, youth players and leagues for Hattrick's women's leagues (#2429)
+
+###  National Prospect Player
+* New module (#1832)
 
 ### Player Overview
 

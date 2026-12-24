@@ -14,7 +14,7 @@ import core.util.HODateTime
  * @author Thorsten Dietz
  * @since 1.36
  */
-class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: String) : HOPlayersTableModel(id, name) {
+open class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: String) : HOPlayersTableModel(id, name) {
 
     /**
      * constructor
@@ -27,7 +27,7 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
         val skills: Array<out PlayerSkillColumn>? = UserColumnFactory.createPlayerSkillArray() // 12
         val positions: Array<out PlayerPositionColumn>? = UserColumnFactory.createPlayerPositionArray() // 19
         val goals: Array<out PlayerColumn>? = UserColumnFactory.createGoalsColumnsArray() // 7
-        val additionalArray: Array<out PlayerColumn>? = UserColumnFactory.createPlayerAdditionalArray() // 32
+        val additionalArray: Array<out PlayerColumn>? = UserColumnFactory.createPlayerAdditionalArray() // 35
         val size = basic!!.size + skills!!.size + positions!!.size + goals!!.size + additionalArray!!.size + 1
         val columns: Array<UserColumn?> = arrayOfNulls(size) // 72
 
@@ -81,19 +81,14 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
         columns[index++] = goals[6]
         columns[index++] = additionalArray[32]
         columns[index++] = additionalArray[33]
+        columns[index++] = additionalArray[34] // Team
 
         this.columns = columns.filterNotNull().toTypedArray()
         assert(this.columns.size == columns.size)
     }
 
-    val selectedPlayer: Player?
-        get() {
-            val rowIndex = table!!.selectedRow
-            if (rowIndex >= 0 && rowIndex < this.rowCount) {
-                return players[table!!.convertRowIndexToModel(rowIndex)]
-            }
-            return null
-        }
+    var comparisonPlayerSelectionPanel: ComparisonPlayerSelectionPanel? = null
+
 
     /**
      * Resets the data.
@@ -107,9 +102,9 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
      */
     private fun getPreviousPlayerDevelopmentStage(currentDevelopmentStage: Player): Player? {
         val id = currentDevelopmentStage.playerId
-        if (id >= 0) {
+        if (id >= 0 && comparisonPlayerSelectionPanel != null) {
             // not a temporary player
-            val selectedPlayerDevelopmentStage = SpielerTrainingsVergleichsPanel.getSelectedPlayerDevelopmentStage()
+            val selectedPlayerDevelopmentStage = comparisonPlayerSelectionPanel!!.getSelectedPlayerDevelopmentStage()
             var i = 0
             while ((selectedPlayerDevelopmentStage != null) && (i < selectedPlayerDevelopmentStage.size)) {
                 val selectedDevelopmentStage = selectedPlayerDevelopmentStage[i]
@@ -119,8 +114,8 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
                 }
                 i++
             }
-            if (SpielerTrainingsVergleichsPanel.isDevelopmentStageSelected()) {
-                val hrf = SpielerTrainingsVergleichsPanel.getSelectedHrfId()
+            if (comparisonPlayerSelectionPanel!!.isDevelopmentStageSelected()) {
+                val hrf = comparisonPlayerSelectionPanel!!.getSelectedHrfId()
                 return getFirstPlayerDevelopmentStageAfterSelected(currentDevelopmentStage, hrf)
             }
         }
@@ -146,6 +141,7 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
      */
     override fun initData() {
         val tmpDisplayedColumns = getDisplayedColumns()
+        val players = this.getPlayerModel().players
         m_clData = Array(players.size) { arrayOfNulls(tmpDisplayedColumns.size) }
 
         for (i in players.indices) {
@@ -161,5 +157,9 @@ class PlayerOverviewTableModel(id: UserColumnController.ColumnModelId, name: Str
             }
         }
         fireTableDataChanged()
+    }
+
+    open fun loadPlayers(hrfId: Int): MutableList<Player> {
+        return DBManager.instance().getSpieler(hrfId)
     }
 }

@@ -1,7 +1,7 @@
 package module.training.ui.model;
 
 import core.db.DBManager;
-import core.gui.comp.table.PlayersTable;
+import core.gui.model.UserColumnController;
 import core.model.HOVerwaltung;
 import core.model.UserParameter;
 import core.model.enums.DBDataSource;
@@ -31,7 +31,8 @@ public class TrainingModel implements PropertyChangeListener {
 	}
 
 	public PastTrainingManager getSkillupManager() {
-        var selectedPlayer = PlayersTable.Companion.getSelectedPlayer();
+        var hoPlayersTableModel = UserColumnController.instance().getPlayerOverviewModel();
+        var selectedPlayer = hoPlayersTableModel.getSelectedPlayer();
 		if (this.skillupManager == null || this.skillupManager.getPlayer() != selectedPlayer) {
 			this.skillupManager = new PastTrainingManager(selectedPlayer);
 		}
@@ -70,7 +71,8 @@ public class TrainingModel implements PropertyChangeListener {
 	}
 
 	public FutureTrainingManager getFutureTrainingManager() {
-		var selectedPlayer = PlayersTable.Companion.getSelectedPlayer();
+        var hoPlayersTableModel = UserColumnController.instance().getPlayerOverviewModel();
+		var selectedPlayer = hoPlayersTableModel.getSelectedPlayer();
 		if (this.futureTrainingManager == null || this.futureTrainingManager.getPlayer() != selectedPlayer) {
 			// gets the list of future trainings
 			List<TrainingPerWeek> trainings = getFutureTrainings();
@@ -79,7 +81,7 @@ public class TrainingModel implements PropertyChangeListener {
 		}
 		return this.futureTrainingManager;
 	}
-	
+
 	public void resetFutureTrainings() {
         this.futureTrainings = null;
         this.futureTrainingManager = null;
