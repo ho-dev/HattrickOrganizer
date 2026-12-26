@@ -11,7 +11,9 @@ The following is a publication-ready starting draft. Items in square brackets mu
 
 # Privacy Policy – Hattrick Organizer
 
-Last updated: December 24, 2026
+Created by chatgpt: December 24, 2026
+
+Last updated: December 26, 2026
 
 ## 1. Introduction
 
@@ -21,7 +23,7 @@ We respect your privacy and are committed to protecting your personal data. This
 
 Hattrick Organizer is designed primarily as a locally operated application. Most data processing takes place on your own computer. We do not operate a central user account system or require users to register with us to use the application.
 
-This Privacy Policy applies to the Hattrick Organizer application and its associated services operated by the project maintainers. It does not cover third-party websites or services, including Hattrick itself.
+This Privacy Policy applies to the Hattrick Organizer application. It does not cover third-party websites or services, including Hattrick itself.
 
 ## 2. Data We Process
 
@@ -53,8 +55,10 @@ This may include:
 - Downloaded Hattrick data.
 - Historical team and player information.
 - Application settings and preferences.
+- OAuth access tokens and token secrets required to access the Hattrick CHPP API.
 - Database files and backups.
 - Imported HRF files.
+- Raw CHPP XML files if saving them for debugging purposes is enabled.
 - Other information generated through your use of the application.
 
 This information remains under your control and is stored in the application data directory on your device.
@@ -270,8 +274,8 @@ My main recommendation: Keep the distinction between local processing and extern
 
 Useful project references:
 
-- Hattrick Organizer – GitHub repository (https://github.com/ho-dev/HattrickOrganizer?utm_source=chatgpt.com)
-- Official project website (https://ho-dev.github.io/HattrickOrganizer/?utm_source=chatgpt.com)
-- Installation and data storage documentation (https://github.com/ho-dev/HattrickOrganizer/blob/master/docs/installing_ho.rst?utm_source=chatgpt.com)
+- Hattrick Organizer – GitHub repository (https://github.com/ho-dev/HattrickOrganizer)
+- Official project website (https://ho-dev.github.io/HattrickOrganizer/)
+- Installation and data storage documentation (https://github.com/ho-dev/HattrickOrganizer/blob/master/docs/installing_ho.rst)
 
 One final legal consideration: This is a practical GDPR-oriented draft, not a legal compliance certification. In particular, the identity of the data controller and the actual network behavior of the current application version should be verified before publication.
