@@ -1,19 +1,8 @@
-Below is a draft privacy policy for Hattrick Organizer (HO!), based on its nature as an open-source desktop application, its integration with Hattrick through the CHPP interface, and its local data storage architecture.
-
-The policy is written in a professional, GDPR-conscious style, suitable for publication on the project's website or GitHub repository.
-
-One important distinction: Hattrick Organizer is primarily a locally installed application. Its documentation describes local databases, local log files and OAuth-based authorization with Hattrick. The policy therefore distinguishes between data processed locally by the application and data processed by external services.
-
-GitHub
-
-The following is a publication-ready starting draft. Items in square brackets must be completed or verified by the project maintainers before publication.
-
-
 # Privacy Policy – Hattrick Organizer
 
 Created by chatgpt: December 24, 2026
 
-Last updated: December 26, 2026
+Last updated: December 28, 2026
 
 ## 1. Introduction
 
@@ -253,29 +242,8 @@ Website: https://ho-dev.github.io/HattrickOrganizer/
 
 Source code: https://github.com/ho-dev/HattrickOrganizer
 
-Privacy contact: [Insert designated privacy contact email address]
+Privacy contact: wolfgang.schneider@zissener-weg-brenk.de, sgcr@gmx.net
 
-Data controller: [Insert the name and contact details of the responsible legal entity or individual, where applicable]
+Data controller: wolfgang.schneider@zissener-weg-brenk.de, sgcr@gmx.net
 
 Hattrick Organizer is an independent open-source project and is not owned, operated or endorsed by Hattrick Interactive. Hattrick is a separate service provider.
-
-# Important considerations before publishing
-
-I recommend verifying these five points with the maintainers before treating the document as the final legal policy.
-
-Topic | What needs verification
-Data collection | Whether the application sends telemetry or usage statistics.
-Update checks | Whether automatic update checks transmit IP addresses or other information.
-Third-party services | Which external APIs and hosting providers are actually used.
-Data controller | Who is legally responsible for processing personal data, and where they can be contacted.
-GDPR applicability | Whether a formal data protection contact or additional disclosures are required.
-
-My main recommendation: Keep the distinction between local processing and external data transmission. It is an important privacy characteristic of Hattrick Organizer and should be clearly communicated to users.
-
-Useful project references:
-
-- Hattrick Organizer – GitHub repository (https://github.com/ho-dev/HattrickOrganizer)
-- Official project website (https://ho-dev.github.io/HattrickOrganizer/)
-- Installation and data storage documentation (https://github.com/ho-dev/HattrickOrganizer/blob/master/docs/installing_ho.rst)
-
-One final legal consideration: This is a practical GDPR-oriented draft, not a legal compliance certification. In particular, the identity of the data controller and the actual network behavior of the current application version should be verified before publication.
