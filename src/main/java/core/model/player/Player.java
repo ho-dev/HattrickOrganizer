@@ -1466,8 +1466,8 @@ public class Player extends AbstractTable.Storable {
     /**
      * Returns the {@link MatchType} of the last match.
      */
-    public MatchType getLastMatchType() {
-        return lastMatchType;
+    public Optional<MatchType> getLastMatchType() {
+        return Optional.ofNullable(lastMatchType);
     }
 
     /**
