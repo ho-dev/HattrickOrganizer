@@ -742,7 +742,7 @@ public final class UserColumnFactory {
                         if (!StringUtils.isEmpty(dateAsString)) {
                             var date = HODateTime.fromHT(dateAsString);
                             var matchType = player.getLastMatchType();
-                            return new MatchDateTableEntry(date, matchType);
+                            return new MatchDateTableEntry(date, matchType.orElse(null));
                         }
                     }
                 }
